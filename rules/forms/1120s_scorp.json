@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "tax_year": 2024,
+  "id": "us_federal_1120s_scorp",
+  "nodes": [
+    { "id": "f1120s.gross_receipts", "description": "Gross receipts less returns", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 1120-S", "line_ref": "Line 1c", "authority": "IRC §1363" } },
+    { "id": "f1120s.officer_comp", "description": "Compensation of officers (reasonable comp check)", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 1120-S", "line_ref": "Line 7", "authority": "Rev. Rul. 74-44" } },
+    { "id": "f1120s.other_deductions", "description": "Other allowable deductions", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 1120-S", "line_ref": "Line 20", "authority": "IRC §162" } },
+    { "id": "f1120s.ordinary_income", "description": "Ordinary business income (flows to K-1 Box 1)", "depends_on": ["f1120s.gross_receipts", "f1120s.officer_comp", "f1120s.other_deductions"], "formula": "f1120s.gross_receipts - f1120s.officer_comp - f1120s.other_deductions", "round_scale": 0, "citation": { "source": "IRS Form 1120-S", "line_ref": "Line 22", "authority": "IRC §1366" } }
+  ]
+}

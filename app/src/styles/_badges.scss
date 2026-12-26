@@ -1,0 +1,130 @@
+@use "mixins" as *;
+
+// Badges and interactive filter pills.
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge-btn {
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+
+  &:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+}
+
+.badge-network {
+  @include tone-pill(
+    var(--success-soft),
+    var(--success),
+    var(--success-border)
+  );
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+  }
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pills-nowrap {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+
+  @include respond-below("narrow") {
+    flex-shrink: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+}
+
+@include respond-below("mobile") {
+  .pill-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+}
+
+.pill,
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+
+  &.status-ok {
+    @include tone-pill(
+      var(--success-soft),
+      var(--success),
+      var(--success-border)
+    );
+  }
+
+  &.status-warn {
+    @include tone-pill(var(--warn-soft), var(--warning), var(--warn-border));
+  }
+}
+
+.pill-btn {
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  &.active {
+    @include tone-pill(
+      var(--gold-tint),
+      var(--accent-gold),
+      var(--gold-border)
+    );
+    font-weight: var(--weight-semibold);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}

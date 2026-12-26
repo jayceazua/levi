@@ -1,0 +1,149 @@
+@use "mixins" as *;
+
+// Tax RSI Intel SVG knowledge graph edges, rounded pill nodes, and landing preview.
+.kg-svg-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kg-svg,
+.kg-mini-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  touch-action: none;
+}
+
+.kg-svg {
+  @include respond-below("mobile") {
+    min-width: 580px;
+  }
+}
+
+.kg-edge {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: opacity var(--transition-fast);
+
+  &.active {
+    stroke: var(--accent-gold);
+    stroke-width: 2.1;
+  }
+  &.warn {
+    stroke: var(--warning);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 4;
+  }
+}
+
+.kg-edge-label {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  fill: var(--accent-gold);
+  pointer-events: none;
+
+  &.warn {
+    fill: var(--warning);
+  }
+}
+
+.kg-dimmed {
+  opacity: 0.32;
+  transition: opacity var(--transition-fast);
+}
+
+.kg-node {
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+
+  &:focus {
+    outline: none;
+  }
+
+  .kg-pill-box {
+    fill: var(--surface);
+    stroke: var(--border-strong);
+    stroke-width: 1.2;
+    transition:
+      stroke var(--transition-fast),
+      fill var(--transition-fast);
+  }
+
+  .kg-node-dot {
+    fill: var(--info-ink);
+  }
+
+  &.kind-category .kg-node-dot {
+    fill: var(--success);
+  }
+  &.kind-policy .kg-node-dot,
+  &.kind-entity .kg-node-dot {
+    fill: var(--accent-gold);
+  }
+  &.kind-year_rule .kg-node-dot {
+    fill: var(--purple-ink);
+  }
+  &.warn .kg-pill-box {
+    stroke: var(--warning);
+    stroke-dasharray: 4 3;
+  }
+  &.warn .kg-node-dot {
+    fill: var(--warning);
+  }
+
+  &:hover .kg-pill-box,
+  &:focus-visible .kg-pill-box,
+  &.selected .kg-pill-box {
+    fill: var(--surface-hover);
+    stroke: var(--accent-gold);
+    stroke-width: 1.8;
+    stroke-dasharray: none;
+  }
+}
+
+.kg-pill-title {
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+  fill: var(--text);
+  pointer-events: none;
+}
+
+.kg-pill-sub {
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  fill: var(--muted);
+  pointer-events: none;
+}
+
+.kg-mini-wrap {
+  display: grid;
+  gap: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.kg-mini-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.74rem;
+  color: var(--muted);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kg-mini-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+}

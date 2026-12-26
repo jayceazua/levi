@@ -1,0 +1,26 @@
+{
+  "extends": "common/federal_baseline",
+  "tax_year": 2020,
+  "status": "baseline_verify_against_irs_gov",
+  "sources": [
+    "IRS 2020 Inflation Adjustments (Rev. Proc. 2019-44)",
+    "IRS Notice 2020-05 (2020 standard mileage rates)",
+    "SSA Contribution and Benefit Base (2020 wage base $137,700)"
+  ],
+  "standard_deduction": {
+    "single": "12400",
+    "married_filing_jointly": "24800",
+    "married_filing_separately": "12400",
+    "head_of_household": "18650"
+  },
+  "standard_mileage_rate_business": "0.575",
+  "self_employment": {
+    "social_security_wage_base": "137700"
+  },
+  "ordinary_bracket_thresholds": {
+    "single": ["9875", "40125", "85525", "163300", "207350", "518400", null],
+    "married_filing_separately": ["9875", "40125", "85525", "163300", "207350", "311025", null],
+    "married_filing_jointly": ["19750", "80250", "171050", "326600", "414700", "622050", null],
+    "head_of_household": ["14100", "53700", "85500", "163300", "207350", "518400", null]
+  }
+}

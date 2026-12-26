@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://levi.local/schemas/chain_of_evidence.schema.json",
+  "title": "Levi ChainOfEvidence Packet",
+  "description": "Structured evidence binding a tax claim to local facts, PDF spans, enacted primary authority, exceptions, Layer 1 decision scores, and Layer 3 peer-review state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "claim_id",
+    "tax_year",
+    "law_status",
+    "claim",
+    "fact_refs",
+    "pdf_spans",
+    "primary_authority",
+    "contrary_or_exceptions",
+    "decision_scores",
+    "status"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "claim_id": { "type": "string", "minLength": 3 },
+    "tax_year": { "type": "integer", "minimum": 2018, "maximum": 2035 },
+    "law_status": {
+      "type": "string",
+      "enum": ["enacted", "proposed", "draft_guidance", "superseded"]
+    },
+    "claim": { "type": "string", "minLength": 5 },
+    "fact_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "pdf_spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "page", "sha256", "excerpt"],
+        "properties": {
+          "file": { "type": "string", "minLength": 1 },
+          "page": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "excerpt": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "primary_authority": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "jurisdiction",
+          "citation",
+          "effective_window",
+          "source_lock_key",
+          "verbatim_excerpt"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["statute", "regulation", "admin", "case", "secondary"]
+          },
+          "jurisdiction": { "type": "string", "minLength": 2 },
+          "citation": { "type": "string", "minLength": 3 },
+          "effective_window": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.\\.[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "source_lock_key": { "type": ["string", "null"] },
+          "verbatim_excerpt": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "contrary_or_exceptions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "decision_scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "entailment_yes_prob", "threshold_version"],
+      "properties": {
+        "model_id": { "type": "string", "minLength": 1 },
+        "entailment_yes_prob": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "threshold_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_peer_review",
+        "evidence_checked",
+        "needs_review",
+        "rejected"
+      ]
+    }
+  }
+}

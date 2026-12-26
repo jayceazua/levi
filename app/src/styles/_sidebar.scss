@@ -1,0 +1,171 @@
+@use "mixins" as *;
+
+// Desktop sticky sidebar rail, brand lockup, navigation items, and footer.
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  padding: 20px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @include respond-below("mobile") {
+    display: none;
+  }
+}
+
+.sidebar-home-link {
+  @include button-reset;
+  @include focus-ring;
+  text-align: left;
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: var(--radius-md);
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+}
+
+.sidebar-brand,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.logo-sm {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+}
+
+.sidebar-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+
+.brand-wordmark {
+  letter-spacing: -0.035em;
+  font-weight: var(--weight-semibold);
+  text-transform: lowercase;
+}
+
+.sidebar-sub {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.sidebar-group {
+  display: grid;
+  gap: 2px;
+}
+
+.sidebar-heading {
+  font-size: 0.68rem;
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 0 10px 6px;
+}
+
+.sidebar-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: var(--weight-regular);
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+  @include focus-ring;
+
+  &:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  &.active {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+    font-weight: var(--weight-medium);
+  }
+}
+
+.sidebar-item-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sidebar-icon {
+  flex-shrink: 0;
+  opacity: 0.72;
+}
+
+.sidebar-item.active .sidebar-icon {
+  opacity: 1;
+}
+
+.sidebar-count {
+  @include tone-pill(var(--danger-soft), var(--danger), var(--danger-border));
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  padding: 0 7px;
+  @include tabular-nums;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  display: grid;
+  gap: 12px;
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border);
+  padding: 12px 10px 2px;
+  display: grid;
+  gap: 2px;
+  font-size: 0.74rem;
+  color: var(--muted);
+
+  > span:first-child {
+    color: var(--success);
+    font-weight: var(--weight-medium);
+  }
+}

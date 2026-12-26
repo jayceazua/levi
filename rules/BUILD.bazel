@@ -1,0 +1,7 @@
+exports_files(glob(["**/*.json"]))
+
+filegroup(
+    name = "rule_packs",
+    srcs = glob(["**/*.json"]),
+    visibility = ["//visibility:public"],
+)

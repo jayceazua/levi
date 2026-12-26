@@ -1,0 +1,174 @@
+@use "mixins" as *;
+
+// Factura-inspired horizontal hairline KPI strip, hub sub-navigation, and Overview rows.
+.summary-band {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+
+  @include respond-below("narrow") {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summary-cell {
+  padding: 18px 20px;
+  display: grid;
+  gap: 4px;
+  border-right: 1px solid var(--border);
+  @include tabular-nums;
+
+  &:last-child {
+    border-right: none;
+  }
+
+  @include respond-below("narrow") {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.summary-label {
+  font-size: 0.72rem;
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.summary-value {
+  font-size: 1.45rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.summary-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.subnav-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  border-radius: var(--radius-md);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.subnav-tab {
+  @include button-reset;
+  @include focus-ring;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: var(--weight-medium);
+  color: var(--muted);
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &.active {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.overview-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.overview-list {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.overview-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  @include respond-below("narrow") {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.overview-row-main {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+
+  strong {
+    font-size: 0.92rem;
+    font-weight: var(--weight-medium);
+    color: var(--text);
+  }
+}
+
+.overview-step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  color: var(--muted);
+  margin-right: 10px;
+  flex-shrink: 0;
+  @include tabular-nums;
+}
+
+.overview-step-done {
+  border-color: var(--success-border);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.overview-row-title {
+  display: flex;
+  align-items: center;
+}
+
+.overview-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}

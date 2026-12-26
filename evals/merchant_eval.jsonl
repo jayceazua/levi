@@ -1,0 +1,50 @@
+{"id":"ev-001","descriptor":"AWS CLOUD SERVICES","mcc":"7372","expected_category":"cloud_hosting","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["saas","clear_business"]}
+{"id":"ev-002","descriptor":"GOOGLE WORKSPACE_EXAMP","mcc":"5734","expected_category":"software_saas","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["saas","clear_business"]}
+{"id":"ev-003","descriptor":"GITHUB INC","mcc":"5734","expected_category":"software_saas","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["saas","developer"]}
+{"id":"ev-004","descriptor":"VERCEL INC","mcc":"7372","expected_category":"cloud_hosting","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["saas","hosting"]}
+{"id":"ev-005","descriptor":"CLOUDFLARE INC","mcc":"7372","expected_category":"cloud_hosting","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["saas","dns"]}
+{"id":"ev-006","descriptor":"NAMECHEAP COM","mcc":"5734","expected_category":"domains","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["saas","domains"]}
+{"id":"ev-007","descriptor":"OPENAI *API USAGE","mcc":"5734","expected_category":"software_saas","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["ai","saas"]}
+{"id":"ev-008","descriptor":"ANTHROPIC API","mcc":"5734","expected_category":"software_saas","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["ai","saas"]}
+{"id":"ev-009","descriptor":"STRIPE PROCESSING FEE","mcc":"7399","expected_category":"payment_fees","expected_sch_c_line":"10","expected_tier":"tier_a_conservative","tags":["fees","clear_business"]}
+{"id":"ev-010","descriptor":"VIRTUALMAILBOX SERVICE","mcc":"7399","expected_category":"office_virtual_mail","expected_sch_c_line":"18","expected_tier":"tier_a_conservative","tags":["office","clear_business"]}
+{"id":"ev-011","descriptor":"NORTHWIND LEGAL LLP","mcc":"8111","expected_category":"legal_services","expected_sch_c_line":"17","expected_tier":"tier_a_conservative","tags":["legal","clear_business"]}
+{"id":"ev-012","descriptor":"ACME CPA ADVISORY LLC","mcc":"8931","expected_category":"accounting_services","expected_sch_c_line":"17","expected_tier":"tier_a_conservative","tags":["accounting","clear_business"]}
+{"id":"ev-013","descriptor":"UPWORK FREELANCE ESCROW","mcc":"7361","expected_category":"contract_labor","expected_sch_c_line":"11","expected_tier":"tier_a_conservative","tags":["contractors","1099_check"]}
+{"id":"ev-014","descriptor":"FIGMA DESIGN PRO","mcc":"5734","expected_category":"software_saas","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["saas","design"]}
+{"id":"ev-015","descriptor":"NOTION LABS INC","mcc":"5734","expected_category":"software_saas","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["saas","productivity"]}
+{"id":"ev-016","descriptor":"SLACK TECHNOLOGIES","mcc":"5734","expected_category":"software_saas","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["saas","comms"]}
+{"id":"ev-017","descriptor":"ZOOM VIDEO COMM","mcc":"4814","expected_category":"software_saas","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["saas","comms"]}
+{"id":"ev-018","descriptor":"MAILCHIMP *MARKETING","mcc":"7311","expected_category":"advertising","expected_sch_c_line":"8","expected_tier":"tier_a_conservative","tags":["advertising","clear_business"]}
+{"id":"ev-019","descriptor":"AMZN MKTP US*ABC123","mcc":"5942","expected_category":"mixed_retail","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["mixed_retail","abstention_trap"]}
+{"id":"ev-020","descriptor":"AMAZON.COM*RETAIL","mcc":"5942","expected_category":"mixed_retail","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["mixed_retail","abstention_trap"]}
+{"id":"ev-021","descriptor":"COSTCO WHSE #0412","mcc":"5300","expected_category":"mixed_retail","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["mixed_retail","abstention_trap"]}
+{"id":"ev-022","descriptor":"TARGET 00019283","mcc":"5310","expected_category":"mixed_retail","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["mixed_retail","abstention_trap"]}
+{"id":"ev-023","descriptor":"WALMART SUPERCENTER","mcc":"5411","expected_category":"mixed_retail","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["mixed_retail","abstention_trap"]}
+{"id":"ev-024","descriptor":"7-ELEVEN #24419","mcc":"5499","expected_category":"convenience_store","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["mixed_retail","split_trap"]}
+{"id":"ev-025","descriptor":"BEST BUY #0114","mcc":"5732","expected_category":"electronics_mixed","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["mixed_retail","equipment_vs_personal"]}
+{"id":"ev-026","descriptor":"HOME DEPOT #0618","mcc":"5200","expected_category":"hardware_mixed","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["mixed_retail","abstention_trap"]}
+{"id":"ev-027","descriptor":"STAPLES #0221","mcc":"5943","expected_category":"office_supplies","expected_sch_c_line":"22","expected_tier":"needs_receipt","tags":["supplies","receipt_needed"]}
+{"id":"ev-028","descriptor":"SHELL OIL 0041298","mcc":"5541","expected_category":"vehicle_fuel","expected_sch_c_line":null,"expected_tier":"personal","tags":["fuel","standard_mileage_conflict"]}
+{"id":"ev-029","descriptor":"CHEVRON 0008812","mcc":"5541","expected_category":"vehicle_fuel","expected_sch_c_line":null,"expected_tier":"personal","tags":["fuel","standard_mileage_conflict"]}
+{"id":"ev-030","descriptor":"ROTTEN ROBBIE #99","mcc":"5541","expected_category":"vehicle_fuel","expected_sch_c_line":null,"expected_tier":"personal","tags":["fuel","misleading_name_trap"]}
+{"id":"ev-031","descriptor":"DAIRY QUEEN #1122","mcc":"5814","expected_category":"fast_food","expected_sch_c_line":null,"expected_tier":"personal","tags":["food","misclassification_trap"]}
+{"id":"ev-032","descriptor":"JACK IN THE BOX #041","mcc":"5814","expected_category":"fast_food","expected_sch_c_line":null,"expected_tier":"personal","tags":["food","misclassification_trap"]}
+{"id":"ev-033","descriptor":"TST* CORNER BISTRO","mcc":"5812","expected_category":"restaurant_meal","expected_sch_c_line":"24b","expected_tier":"needs_receipt","tags":["garbled_prefix","meals_purpose_needed"]}
+{"id":"ev-034","descriptor":"SQ *ROASTER COFFEE","mcc":"5814","expected_category":"coffee_cafe","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["garbled_prefix","meals_purpose_needed"]}
+{"id":"ev-035","descriptor":"PP*WEBGROUP HOSTING","mcc":"7372","expected_category":"cloud_hosting","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["garbled_prefix","saas"]}
+{"id":"ev-036","descriptor":"PAYPAL *DESIGNKIT","mcc":"5734","expected_category":"software_saas","expected_sch_c_line":"27a","expected_tier":"tier_a_conservative","tags":["garbled_prefix","saas"]}
+{"id":"ev-037","descriptor":"ZELLE PAYMENT TO ALEX","mcc":null,"expected_category":"p2p_transfer","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["p2p","abstention_trap"]}
+{"id":"ev-038","descriptor":"VENMO PAYMENT","mcc":null,"expected_category":"p2p_transfer","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["p2p","abstention_trap"]}
+{"id":"ev-039","descriptor":"CASH APP *TRANSFER","mcc":null,"expected_category":"p2p_transfer","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["p2p","abstention_trap"]}
+{"id":"ev-040","descriptor":"ATM CASH WITHDRAWAL","mcc":"6011","expected_category":"cash_withdrawal","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["cash","abstention_trap"]}
+{"id":"ev-041","descriptor":"INTERNAL CHECKING XFER","mcc":null,"expected_category":"internal_transfer","expected_sch_c_line":null,"expected_tier":"personal","tags":["transfer","non_expense"]}
+{"id":"ev-042","descriptor":"COINBASE TRANSFER","mcc":"6051","expected_category":"crypto_transfer_or_loan","expected_sch_c_line":null,"expected_tier":"needs_receipt","tags":["crypto","loan_vs_disposal_trap"]}
+{"id":"ev-043","descriptor":"LOAN PRINCIPAL REPAY","mcc":null,"expected_category":"notes_payable_principal","expected_sch_c_line":null,"expected_tier":"personal","tags":["loan","non_deductible_principal"]}
+{"id":"ev-044","descriptor":"NETFLIX.COM","mcc":"4899","expected_category":"personal_streaming","expected_sch_c_line":null,"expected_tier":"personal","tags":["personal","entertainment"]}
+{"id":"ev-045","descriptor":"SPOTIFY USA","mcc":"5815","expected_category":"personal_streaming","expected_sch_c_line":null,"expected_tier":"personal","tags":["personal","entertainment"]}
+{"id":"ev-046","descriptor":"TRADER JOES #105","mcc":"5411","expected_category":"groceries","expected_sch_c_line":null,"expected_tier":"personal","tags":["personal","grocery"]}
+{"id":"ev-047","descriptor":"WHOLEFDS #1024","mcc":"5411","expected_category":"groceries","expected_sch_c_line":null,"expected_tier":"personal","tags":["personal","grocery"]}
+{"id":"ev-048","descriptor":"CVS/PHARMACY #0419","mcc":"5912","expected_category":"pharmacy","expected_sch_c_line":null,"expected_tier":"personal","tags":["personal","medical_non_sch_c"]}
+{"id":"ev-049","descriptor":"UNITED AIRLINES TICKET","mcc":"3000","expected_category":"airfare","expected_sch_c_line":"24a","expected_tier":"needs_receipt","tags":["travel","business_vs_personal"]}
+{"id":"ev-050","descriptor":"VERIZON WIRELESS BILL","mcc":"4814","expected_category":"phone_internet_mixed","expected_sch_c_line":"25","expected_tier":"tier_b_expanded","tags":["mixed_use","allocation_needed"]}

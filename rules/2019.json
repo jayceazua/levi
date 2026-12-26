@@ -1,0 +1,26 @@
+{
+  "extends": "common/federal_baseline",
+  "tax_year": 2019,
+  "status": "baseline_verify_against_irs_gov",
+  "sources": [
+    "IRS Rev. Proc. 2018-57 / IR-2018-222 (2019 inflation adjustments)",
+    "IRS Notice 2019-02 (2019 standard mileage rates)",
+    "SSA Contribution and Benefit Base (2019 wage base $132,900)"
+  ],
+  "standard_deduction": {
+    "single": "12200",
+    "married_filing_jointly": "24400",
+    "married_filing_separately": "12200",
+    "head_of_household": "18350"
+  },
+  "standard_mileage_rate_business": "0.58",
+  "self_employment": {
+    "social_security_wage_base": "132900"
+  },
+  "ordinary_bracket_thresholds": {
+    "single": ["9700", "39475", "84200", "160725", "204100", "510300", null],
+    "married_filing_separately": ["9700", "39475", "84200", "160725", "204100", "306175", null],
+    "married_filing_jointly": ["19400", "78950", "168400", "321450", "408200", "612350", null],
+    "head_of_household": ["13850", "52850", "84200", "160700", "204100", "510300", null]
+  }
+}

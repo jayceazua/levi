@@ -1,0 +1,14 @@
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD060": false
+  },
+  "ignores": [
+    "**/node_modules/**",
+    "**/target/**",
+    "app/dist/**",
+    "app/e2e-results/**",
+    ".pytest_cache/**"
+  ]
+}

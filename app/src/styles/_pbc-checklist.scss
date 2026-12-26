@@ -1,0 +1,75 @@
+@use "mixins" as *;
+
+// Single-household Missing Documents ("PBC") & Pending Decisions checklist inside Overview.
+.pbc-checklist-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.pbc-list {
+  display: grid;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.pbc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  @include respond-below("narrow") {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.pbc-row-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+
+  strong {
+    font-size: 0.88rem;
+    font-weight: var(--weight-semibold);
+    color: var(--text);
+  }
+}
+
+.pbc-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.pbc-dismiss-btn {
+  @include button-reset;
+  @include focus-ring;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: var(--weight-medium);
+  color: var(--muted);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+
+  &:hover {
+    background: var(--surface-subtle);
+    color: var(--text);
+  }
+}

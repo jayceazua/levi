@@ -1,0 +1,33 @@
+{
+  "extends": "common/federal_baseline",
+  "tax_year": 2021,
+  "status": "baseline_verify_against_irs_gov",
+  "sources": [
+    "IRS Rev. Proc. 2020-45 / Pub. 501 (2021) — brackets and standard deduction",
+    "IRS Notice 2021-02 (2021 standard mileage rates)",
+    "IRS Notice 2021-25 (temporary 100% restaurant meal deduction, IRC §274(n)(2)(D))",
+    "SSA Contribution and Benefit Base (2021 wage base $142,800)"
+  ],
+  "standard_deduction": {
+    "single": "12550",
+    "married_filing_jointly": "25100",
+    "married_filing_separately": "12550",
+    "head_of_household": "18800"
+  },
+  "standard_mileage_rate_business": "0.56",
+  "self_employment": {
+    "social_security_wage_base": "142800"
+  },
+  "ordinary_bracket_thresholds": {
+    "single": ["9950", "40525", "86375", "164925", "209425", "523600", null],
+    "married_filing_separately": ["9950", "40525", "86375", "164925", "209425", "314150", null],
+    "married_filing_jointly": ["19900", "81050", "172750", "329850", "418850", "628300", null],
+    "head_of_household": ["14200", "54200", "86350", "164900", "209400", "523600", null]
+  },
+  "provision_overrides": [
+    {
+      "citation": "IRC §274(n)(2)(D)",
+      "note": "Temporary 100% deduction applies to business food or beverages provided by a restaurant in TY 2021."
+    }
+  ]
+}

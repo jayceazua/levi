@@ -1,0 +1,56 @@
+load("@levi_pypi//:requirements.bzl", "requirement")
+load("@rules_python//python:defs.bzl", "py_binary", "py_test")
+
+exports_files([
+    "LICENSE",
+    "README.md",
+    "pyproject.toml",
+    "requirements_test.txt",
+])
+
+filegroup(
+    name = "python_sources",
+    srcs = [
+        "//evals:py_srcs",
+    ] + glob(["tools/*.py"]),
+)
+
+py_test(
+    name = "ruff_check",
+    size = "small",
+    srcs = ["tools/ruff_runner.py"],
+    args = [
+        "check",
+        "$(locations :python_sources)",
+    ],
+    data = [
+        "pyproject.toml",
+        ":python_sources",
+    ],
+    main = "tools/ruff_runner.py",
+    deps = [requirement("ruff")],
+)
+
+py_test(
+    name = "ruff_format_check",
+    size = "small",
+    srcs = ["tools/ruff_runner.py"],
+    args = [
+        "format-check",
+        "$(locations :python_sources)",
+    ],
+    data = [
+        "pyproject.toml",
+        ":python_sources",
+    ],
+    main = "tools/ruff_runner.py",
+    deps = [requirement("ruff")],
+)
+
+py_binary(
+    name = "format",
+    srcs = ["tools/ruff_runner.py"],
+    args = ["format"],
+    main = "tools/ruff_runner.py",
+    deps = [requirement("ruff")],
+)

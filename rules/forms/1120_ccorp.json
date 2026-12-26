@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "tax_year": 2024,
+  "id": "us_federal_1120_ccorp",
+  "nodes": [
+    { "id": "f1120.book_income", "description": "Net income per books (M-1 Line 1)", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 1120 Schedule M-1", "line_ref": "Line 1", "authority": "IRC §63" } },
+    { "id": "f1120.m1_addbacks", "description": "Permanent/timing addbacks (e.g., 50% meals, fed tax)", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 1120 Schedule M-1", "line_ref": "Lines 2-5", "authority": "IRC §274(n)" } },
+    { "id": "f1120.taxable_income", "description": "Taxable income before NOL/special deductions", "depends_on": ["f1120.book_income", "f1120.m1_addbacks"], "formula": "f1120.book_income + f1120.m1_addbacks", "round_scale": 0, "citation": { "source": "IRS Form 1120", "line_ref": "Line 28", "authority": "IRC §11" } }
+  ]
+}

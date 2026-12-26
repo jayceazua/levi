@@ -1,0 +1,108 @@
+@use "mixins" as *;
+
+// Form 1120-S (S-Corp) & Form 1065 (Partnership) interactive sheets, K-1s, and Form 7203 basis.
+.entity-return-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.entity-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.entity-field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+
+  input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+  }
+}
+
+.entity-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 16px;
+  align-items: start;
+
+  @include respond-below("tablet") {
+    grid-template-columns: 1fr;
+  }
+}
+
+.entity-k1-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.entity-k1-card {
+  @include surface-card(14px, var(--radius-md));
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+}
+
+.entity-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+
+  @include respond-below("phone") {
+    grid-template-columns: 1fr;
+  }
+}
+
+.entity-kv-box {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  display: grid;
+  gap: 2px;
+
+  span {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  strong {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    @include tabular-nums;
+  }
+}
+
+.entity-alert-box {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--warn-border);
+  background: var(--warn-soft);
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.entity-ok-box {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ok-border);
+  background: var(--ok-soft);
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text);
+}

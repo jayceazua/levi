@@ -1,0 +1,27 @@
+{
+  "tax_year": 2020,
+  "extends_lock": "common/sources.lock.json",
+  "sources": [
+    {
+      "name": "IRS Rev. Proc. 2019-44 (2020 inflation adjustments)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-19-44.pdf",
+      "revision_date": "2019-11-18",
+      "sha256": null,
+      "local_path": "2020/rp-19-44.pdf"
+    },
+    {
+      "name": "IRS Notice 2020-05 (2020 standard mileage rates)",
+      "url": "https://www.irs.gov/pub/irs-drop/n-20-05.pdf",
+      "revision_date": "2020-01-01",
+      "sha256": null,
+      "local_path": "2020/n-20-05.pdf"
+    },
+    {
+      "name": "SSA Contribution and Benefit Base",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html",
+      "revision_date": "2025-10-23",
+      "sha256": null,
+      "local_path": "2020/ssa-cbb.html"
+    }
+  ]
+}

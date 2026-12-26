@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "id": "common/federal_baseline",
+  "sources": [
+    "IRC §1401 / §1402(a) (self-employment tax rates and 0.9235 net earnings factor)",
+    "IRC §3101(a)-(b) (employee FICA rates: 6.2% Social Security, 1.45% Medicare, 0.9% Additional Medicare)",
+    "IRC §1(j) (TCJA ordinary-income rate tiers 10%-37%, 2018 onward; extended by P.L. 119-21)",
+    "IRS Schedule C (Form 1040) line structure",
+    "IRS Form W-4 / Notice 1036 ($200,000 employer Additional Medicare withholding threshold)"
+  ],
+  "self_employment": {
+    "net_earnings_factor": "0.9235",
+    "social_security_rate": "0.124",
+    "medicare_rate": "0.029"
+  },
+  "payroll_fica": {
+    "employee_social_security_rate": "0.062",
+    "employee_medicare_rate": "0.0145",
+    "additional_medicare_rate": "0.009",
+    "additional_medicare_thresholds": {
+      "single": "200000",
+      "head_of_household": "200000",
+      "married_filing_jointly": "250000",
+      "married_filing_separately": "125000",
+      "employer_withholding": "200000"
+    }
+  },
+  "ordinary_bracket_rates_percent": [10, 12, 22, 24, 32, 35, 37],
+  "schedule_c_lines": {
+    "8": "Advertising",
+    "9": "Car and truck expenses",
+    "10": "Commissions and fees",
+    "11": "Contract labor",
+    "13": "Depreciation and section 179 expense deduction",
+    "15": "Insurance (other than health)",
+    "16b": "Interest (other)",
+    "17": "Legal and professional services",
+    "18": "Office expense",
+    "20b": "Rent or lease (other business property)",
+    "21": "Repairs and maintenance",
+    "22": "Supplies",
+    "23": "Taxes and licenses",
+    "24a": "Travel",
+    "24b": "Deductible meals",
+    "25": "Utilities",
+    "27a": "Other expenses"
+  }
+}

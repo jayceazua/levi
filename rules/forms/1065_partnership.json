@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "tax_year": 2024,
+  "id": "us_federal_1065_partnership",
+  "nodes": [
+    { "id": "f1065.gross_receipts", "description": "Gross receipts or sales", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 1065", "line_ref": "Line 1a", "authority": "IRC §61" } },
+    { "id": "f1065.deductions", "description": "Total ordinary deductions", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 1065", "line_ref": "Line 22", "authority": "IRC §162" } },
+    { "id": "f1065.guaranteed_pmts", "description": "Guaranteed payments to partners", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 1065", "line_ref": "Line 10", "authority": "IRC §707(c)" } },
+    { "id": "f1065.ordinary_income", "description": "Ordinary business income (loss)", "depends_on": ["f1065.gross_receipts", "f1065.deductions", "f1065.guaranteed_pmts"], "formula": "f1065.gross_receipts - f1065.deductions - f1065.guaranteed_pmts", "round_scale": 0, "citation": { "source": "IRS Form 1065", "line_ref": "Line 23", "authority": "IRC §702" } }
+  ]
+}

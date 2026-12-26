@@ -1,0 +1,26 @@
+# Levi — Local-First U.S. Federal Tax & Bookkeeping Engine
+
+> Exact-decimal (`rust_decimal`), zero-cloud U.S. Federal tax preparation, bank statement reconciliation, Consolidated 1099 & messy-upload organization, Form 1040 / Schedule C / Form 1120-S / Form 1065 + Schedule K-1, Cited IRS Research, and local Tax RSI Knowledge Graph.
+
+## Agent Front Door (`levi-mcp`)
+
+Run Levi's deterministic stdio Model Context Protocol (MCP) server locally with zero network calls:
+
+```bash
+cargo run --manifest-path core/Cargo.toml --bin levi_mcp
+```
+
+### Exposed MCP Tools (JSON-RPC 2.0 `tools/call`)
+
+- `levi_reconcile_statement` — Auto-sniffs `CSV`, `OFX/QFX`, `QIF`, `MT940`, and `CAMT.053` via magic bytes and enforces exact `$0.00` balance reconciliation.
+- `levi_organize_first_pass` — Deduplicates messy tax uploads by SHA-256, extracts `W-2`, `Consolidated 1099` (`INT`/`DIV`/`B`), `1099-NEC`, `Schedule K-1`, `Form 1098`, and receipts onto `Form 1040` lines (`1a`, `2b`, `3b`, `7`, `8`, `9`, `12`, `15`, `25a`), and raises inline `"Your call"` judgment flags without guessing.
+- `levi_evaluate_form_1120s` — Computes `Form 1120-S` Page 1, per-shareholder `Schedule K-1`, `Form 7203` stock & debt basis, `Schedule M-2 (AAA)`, `Rev. Rul. 74-44` reasonable-compensation check, and `Schedule C` vs. `S-Corp` tax savings.
+- `levi_evaluate_form_1065` — Computes `Form 1065` Page 1, per-partner `Schedule K-1`, `IRC §707(c)` guaranteed payments, `Box 14A` self-employment earnings, and `IRC §704(b)` capital account rollforwards.
+- `levi_run_tax_research` — Runs offline, year-scoped Federal tax research Q&A with PII scrubbing and verified primary IRS/IRC citations (`0` bytes sent).
+- `levi_run_rsi_cycle` — Runs a local Super Learner + verifier-gated Recursive Self-Improvement (`RSI`) promotion cycle against `<workspace_root>/_levi/`.
+
+## Deterministic Guarantees
+
+- Monetary math uses `rust_decimal::Decimal` everywhere (never binary floats).
+- Outbound network traffic defaults to `0 bytes sent` (`air_gapped` mode).
+- Unreadable scans and ambiguous box figures route to explicit human review — never fabricated.

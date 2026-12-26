@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Secrets & local configs
+.env
+.env.*
+*.key
+*.pem
+config.local.*
+
+# CRITICAL: Never commit real personal tax data, statements, or exports
+data/local/
+app/src/data/localSnapshot.json
+app/public/local_workspace.json
+taxes/
+vault/
+exports/
+audit_binder/
+*.pdf
+*.xlsx
+*.xls
+*.ofx
+*.qfx
+*.qbo
+*1040*
+*1099*
+*w2*
+*W2*
+*bank*statement*
+!rules/forms/*.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Bazel output symlinks (keep MODULE.bazel.lock tracked)
+/bazel-*
+
+# Rust, Tauri & TypeScript build outputs
+/core/target/
+/src-tauri/target/
+/src-tauri/gen/
+/app/node_modules/
+/app/dist/
+/app/e2e-results/
+/app/playwright-report/
+/app/test-results/

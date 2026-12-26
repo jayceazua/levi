@@ -1,0 +1,27 @@
+{
+  "tax_year": 2024,
+  "extends_lock": "common/sources.lock.json",
+  "sources": [
+    {
+      "name": "IRS Rev. Proc. 2023-34 (2024 inflation adjustments)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf",
+      "revision_date": "2023-11-09",
+      "sha256": null,
+      "local_path": "2024/rp-23-34.pdf"
+    },
+    {
+      "name": "IRS Notice 2024-08 (2024 standard mileage rates)",
+      "url": "https://www.irs.gov/pub/irs-drop/n-24-08.pdf",
+      "revision_date": "2023-12-14",
+      "sha256": null,
+      "local_path": "2024/n-24-08.pdf"
+    },
+    {
+      "name": "SSA Contribution and Benefit Base",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html",
+      "revision_date": "2025-10-23",
+      "sha256": null,
+      "local_path": "2024/ssa-cbb.html"
+    }
+  ]
+}

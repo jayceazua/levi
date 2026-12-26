@@ -1,0 +1,147 @@
+@use "mixins" as *;
+
+// Tax RSI Intel wrapper chrome, toolbar, legend, and editable note detail pane.
+.kg-banner {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.kg-canvas-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.kg-toolbar-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.kg-legend,
+.kg-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+
+.kg-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+
+.kg-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: var(--info-ink);
+
+  &.kind-category {
+    background: var(--success);
+  }
+  &.kind-policy,
+  &.kind-entity {
+    background: var(--accent-gold);
+  }
+  &.kind-year_rule {
+    background: var(--purple-ink);
+  }
+  &.kind-warn {
+    background: var(--warning);
+  }
+}
+
+.kg-detail {
+  @include surface-card(16px, var(--radius-md));
+  background: var(--surface-subtle);
+  display: grid;
+  gap: 12px;
+}
+
+.kg-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  h3 {
+    margin: 6px 0 2px;
+    font-size: 1.1rem;
+    font-weight: var(--weight-medium);
+  }
+}
+
+.kg-warning-box {
+  border: 1px solid var(--warn-border);
+  background: var(--warn-soft);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: 0.83rem;
+}
+
+.kg-markdown {
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.kg-neighbors {
+  display: grid;
+  gap: 6px;
+}
+
+.rsi-panel {
+  @include surface-card(16px, var(--radius-md));
+  background: var(--surface-subtle);
+  display: grid;
+  gap: 12px;
+}
+
+.rsi-weights {
+  display: grid;
+  gap: 8px;
+}
+
+.rsi-weight-row {
+  display: grid;
+  gap: 4px;
+  font-size: 0.82rem;
+}
+
+.rsi-weight-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.rsi-weight-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold);
+}

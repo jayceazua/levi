@@ -1,0 +1,99 @@
+{
+  "extends": "common/federal_baseline",
+  "tax_year": 2026,
+  "status": "draft",
+  "sources": [
+    "IRS Rev. Proc. 2025-32 (2026 inflation adjustments, EITC §4.06, QR §4.23)",
+    "IRS Notice 2026-10 / IR-2025-128 (Jan 1 – Jun 30, 2026 mileage rate)",
+    "IRS Announcement 2026-11, IRB 2026-29 (Jul 1 – Dec 31, 2026 mid-year mileage rate)",
+    "SSA Contribution and Benefit Base (2026 wage base $184,500)",
+    "IRS Pub. 596 (2026 EITC parameters & $12,200 investment income limit)",
+    "IRS Pub. 970 (2025, What's New for Tax Year 2026 AOTC/LLC SSN rule)"
+  ],
+  "standard_deduction": {
+    "single": "16100",
+    "married_filing_jointly": "32200",
+    "married_filing_separately": "16100",
+    "head_of_household": "24150",
+    "qualifying_surviving_spouse": "32200"
+  },
+  "standard_mileage_rate_business": "0.725",
+  "mileage_rate_periods": [
+    {
+      "start_date": "2026-01-01",
+      "end_date": "2026-06-30",
+      "rate": "0.725",
+      "source": "IRS Notice 2026-10 / IR-2025-128"
+    },
+    {
+      "start_date": "2026-07-01",
+      "end_date": "2026-12-31",
+      "rate": "0.76",
+      "source": "IRS Announcement 2026-11 (IRB 2026-29)"
+    }
+  ],
+  "self_employment": {
+    "social_security_wage_base": "184500"
+  },
+  "ordinary_bracket_thresholds": {
+    "single": ["12400", "50400", "105700", "201775", "256225", "640600", null],
+    "married_filing_separately": ["12400", "50400", "105700", "201775", "256225", "384350", null],
+    "married_filing_jointly": ["24800", "100800", "211400", "403550", "512450", "768700", null],
+    "head_of_household": ["17700", "67450", "105700", "201750", "256200", "640600", null],
+    "qualifying_surviving_spouse": ["24800", "100800", "211400", "403550", "512450", "768700", null]
+  },
+  "credits": {
+    "child_tax_credit": {
+      "max_per_qualifying_child": "2200",
+      "additional_credit_refundable_cap": "1700",
+      "additional_credit_rate": "0.15",
+      "earned_income_threshold": "2500",
+      "phase_out_single": "200000",
+      "phase_out_married_joint": "400000",
+      "phase_out_reduction_per_thousand": "50",
+      "other_dependent_credit": "500",
+      "taxpayer_ssn_required": true,
+      "second_spouse_tin_required": true
+    },
+    "eitc": {
+      "max_credit_by_children": ["664", "4427", "7316", "8231"],
+      "phase_in_rates_by_children": ["0.0765", "0.34", "0.40", "0.45"],
+      "investment_income_limit": "12200",
+      "agi_limits_single": ["19540", "51593", "58629", "62974"],
+      "agi_limits_married_joint": ["26820", "58863", "65899", "70244"],
+      "childless_min_age": 25,
+      "childless_max_age": 64,
+      "schedule_3a_required": true
+    },
+    "education": {
+      "aotc_max_credit": "2500",
+      "aotc_refundable_fraction": "0.40",
+      "aotc_refundable_cap": "1000",
+      "aotc_max_years": 4,
+      "llc_rate": "0.20",
+      "llc_max_expenses": "10000",
+      "llc_max_credit": "2000",
+      "ssn_required": true
+    }
+  },
+  "dependent_rules": {
+    "qualifying_relative_gross_income_limit": "5300",
+    "qualifying_child_max_age": 19,
+    "qualifying_child_student_max_age": 24,
+    "student_min_calendar_months": 5
+  },
+  "provision_overrides": [
+    {
+      "citation": "IRC §63(c)",
+      "note": "Incorporates P.L. 119-21 (OBBBA) adjustments per IRS Rev. Proc. 2025-32 (Oct 9, 2025)."
+    },
+    {
+      "citation": "IRC §25A",
+      "note": "Beginning TY 2026, work-valid SSNs are required for both claimant and student for AOTC and LLC."
+    },
+    {
+      "citation": "IRC §32",
+      "note": "Beginning TY 2026, Form 1040 Schedule 3-A (Federal Public Benefit eligibility) is required when claiming EITC."
+    }
+  ]
+}

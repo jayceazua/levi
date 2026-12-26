@@ -1,0 +1,81 @@
+{
+  "extends": "common/federal_baseline",
+  "tax_year": 2025,
+  "status": "draft",
+  "sources": [
+    "IRS IRB 2025-45 / Pub. 501 (2025) — OBBBA §63(c)(7) standard deduction",
+    "IRS Notice 2025-5 (2025 standard mileage rates)",
+    "SSA Contribution and Benefit Base (2025 wage base $176,100)",
+    "IRS Pub. 596 (2025 EITC parameters & $11,950 investment income limit)",
+    "IRS Pub. 970 / Form 8863 Instructions (2025 AOTC & LLC rules)",
+    "IRS Rev. Proc. 2024-40 (2025 $5,200 qualifying relative gross income limit)"
+  ],
+  "standard_deduction": {
+    "single": "15750",
+    "married_filing_jointly": "31500",
+    "married_filing_separately": "15750",
+    "head_of_household": "23625",
+    "qualifying_surviving_spouse": "31500"
+  },
+  "standard_mileage_rate_business": "0.70",
+  "self_employment": {
+    "social_security_wage_base": "176100"
+  },
+  "ordinary_bracket_thresholds": {
+    "single": ["11925", "48475", "103350", "197300", "250525", "626350", null],
+    "married_filing_separately": ["11925", "48475", "103350", "197300", "250525", "375800", null],
+    "married_filing_jointly": ["23850", "96950", "206700", "394600", "501050", "751600", null],
+    "head_of_household": ["17000", "64850", "103350", "197300", "250500", "626350", null],
+    "qualifying_surviving_spouse": ["23850", "96950", "206700", "394600", "501050", "751600", null]
+  },
+  "credits": {
+    "child_tax_credit": {
+      "max_per_qualifying_child": "2200",
+      "additional_credit_refundable_cap": "1700",
+      "additional_credit_rate": "0.15",
+      "earned_income_threshold": "2500",
+      "phase_out_single": "200000",
+      "phase_out_married_joint": "400000",
+      "phase_out_reduction_per_thousand": "50",
+      "other_dependent_credit": "500",
+      "taxpayer_ssn_required": true,
+      "second_spouse_tin_required": true
+    },
+    "eitc": {
+      "max_credit_by_children": ["649", "4328", "7152", "8046"],
+      "phase_in_rates_by_children": ["0.0765", "0.34", "0.40", "0.45"],
+      "investment_income_limit": "11950",
+      "agi_limits_single": ["19104", "50434", "57310", "61555"],
+      "agi_limits_married_joint": ["26214", "57554", "64430", "68675"],
+      "childless_min_age": 25,
+      "childless_max_age": 64,
+      "schedule_3a_required": false
+    },
+    "education": {
+      "aotc_max_credit": "2500",
+      "aotc_refundable_fraction": "0.40",
+      "aotc_refundable_cap": "1000",
+      "aotc_max_years": 4,
+      "llc_rate": "0.20",
+      "llc_max_expenses": "10000",
+      "llc_max_credit": "2000",
+      "ssn_required": false
+    }
+  },
+  "dependent_rules": {
+    "qualifying_relative_gross_income_limit": "5200",
+    "qualifying_child_max_age": 19,
+    "qualifying_child_student_max_age": 24,
+    "student_min_calendar_months": 5
+  },
+  "provision_overrides": [
+    {
+      "citation": "IRC §63(c)",
+      "note": "P.L. 119-21 (OBBBA, signed July 4, 2025) increased the TY 2025 basic standard deduction."
+    },
+    {
+      "citation": "IRC §24",
+      "note": "P.L. 119-21 §70104 increased the TY 2025 Child Tax Credit to $2,200 per qualifying child with a $1,700 refundable ACTC cap and work-valid SSN requirement."
+    }
+  ]
+}

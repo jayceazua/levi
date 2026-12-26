@@ -1,0 +1,25 @@
+[project]
+name = "levi-taxman-evals"
+version = "0.1.0"
+description = "Offline Python evaluation and lint configuration for Levi (all runtime and tax logic lives in Rust core/)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6"]
+
+[tool.ruff]
+line-length = 80
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "D", "UP", "B"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"evals/*.py" = ["D103"]

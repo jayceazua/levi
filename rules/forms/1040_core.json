@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "tax_year": 2024,
+  "id": "us_federal_1040_core",
+  "nodes": [
+    { "id": "w2.box1", "description": "W-2 Wages, salaries, tips", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 1040 Instructions", "line_ref": "Line 1a", "authority": "IRC §61" } },
+    { "id": "schc.net", "description": "Schedule C Net Profit / (Loss)", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Schedule C", "line_ref": "Line 31", "authority": "IRC §162(a)" } },
+    { "id": "k1.passive_nonpassive", "description": "Schedule E K-1 net income", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Schedule E", "line_ref": "Line 32", "authority": "IRC §702(a)" } },
+    { "id": "f1040.total_income", "description": "Total income (simplified)", "depends_on": ["w2.box1", "schc.net", "k1.passive_nonpassive"], "formula": "w2.box1 + schc.net + k1.passive_nonpassive", "round_scale": 0, "citation": { "source": "IRS Form 1040", "line_ref": "Line 9", "authority": "IRC §61" } }
+  ]
+}

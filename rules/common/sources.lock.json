@@ -1,0 +1,34 @@
+{
+  "tax_year": 0,
+  "scope": "common",
+  "sources": [
+    {
+      "name": "Internal Revenue Code (Title 26 U.S.C., OLRC)",
+      "url": "https://uscode.house.gov/browse/prelim@title26&edition=prelim",
+      "revision_date": "2025-07-04",
+      "sha256": null,
+      "local_path": "common/usc26.xml"
+    },
+    {
+      "name": "IRS Notice 2021-25 (100% temporary restaurant meals guidance, IRC §274(n)(2)(D))",
+      "url": "https://www.irs.gov/pub/irs-drop/n-21-25.pdf",
+      "revision_date": "2021-04-08",
+      "sha256": null,
+      "local_path": "common/n-21-25.pdf"
+    },
+    {
+      "name": "IRS Rev. Proc. 2019-46 (Standard mileage rate rules)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-19-46.pdf",
+      "revision_date": "2019-11-14",
+      "sha256": null,
+      "local_path": "common/rp-19-46.pdf"
+    },
+    {
+      "name": "IRS Publication 15-T (Federal Income Tax Withholding Methods / Notice 1036)",
+      "url": "https://www.irs.gov/publications/p15t",
+      "revision_date": "2025-12-01",
+      "sha256": null,
+      "local_path": "common/p15t.html"
+    }
+  ]
+}

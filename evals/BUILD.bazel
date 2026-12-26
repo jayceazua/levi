@@ -1,0 +1,29 @@
+load("@rules_python//python:defs.bzl", "py_test")
+
+filegroup(
+    name = "py_srcs",
+    srcs = glob(["*.py"]),
+    visibility = ["//visibility:public"],
+)
+
+py_test(
+    name = "validate_evals",
+    size = "small",
+    srcs = ["validate_evals.py"],
+    data = [
+        "merchant_eval.jsonl",
+        "//rules:rule_packs",
+    ],
+    main = "validate_evals.py",
+)
+
+py_test(
+    name = "verification_eval",
+    size = "small",
+    srcs = ["verification_eval.py"],
+    data = [
+        "chain_of_evidence.schema.json",
+        "citation_trap_eval.jsonl",
+    ],
+    main = "verification_eval.py",
+)

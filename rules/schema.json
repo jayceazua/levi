@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Levi Tax-Year Rule Pack",
+  "type": "object",
+  "required": [
+    "tax_year",
+    "status",
+    "sources",
+    "standard_deduction",
+    "standard_mileage_rate_business",
+    "self_employment"
+  ],
+  "properties": {
+    "extends": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional single-hop baseline path relative to rules/, e.g. common/federal_baseline"
+    },
+    "tax_year": { "type": "integer", "minimum": 2018, "maximum": 2100 },
+    "status": { "type": "string", "minLength": 1 },
+    "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "standard_deduction": {
+      "type": "object",
+      "required": [
+        "single",
+        "married_filing_jointly",
+        "married_filing_separately",
+        "head_of_household"
+      ],
+      "additionalProperties": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" }
+    },
+    "standard_mileage_rate_business": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,4})?$" },
+    "mileage_rate_periods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start_date", "end_date", "rate", "source"],
+        "properties": {
+          "start_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "end_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "rate": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,4})?$" },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "self_employment": {
+      "type": "object",
+      "required": ["social_security_wage_base"],
+      "additionalProperties": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,6})?$" }
+    },
+    "payroll_fica": {
+      "type": "object",
+      "properties": {
+        "employee_social_security_rate": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,6})?$" },
+        "employee_medicare_rate": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,6})?$" },
+        "additional_medicare_rate": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,6})?$" },
+        "additional_medicare_thresholds": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" }
+        }
+      }
+    },
+    "ordinary_bracket_rates_percent": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "integer", "minimum": 0, "maximum": 100 }
+    },
+    "ordinary_bracket_thresholds": {
+      "type": "object",
+      "required": [
+        "single",
+        "married_filing_jointly",
+        "married_filing_separately",
+        "head_of_household"
+      ],
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "oneOf": [
+            { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "schedule_c_lines": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "provision_overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["citation", "note"],
+        "properties": {
+          "citation": { "type": "string", "minLength": 1 },
+          "note": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "credits": {
+      "type": "object",
+      "properties": {
+        "child_tax_credit": {
+          "type": "object",
+          "required": [
+            "max_per_qualifying_child",
+            "additional_credit_refundable_cap",
+            "additional_credit_rate",
+            "earned_income_threshold",
+            "phase_out_single",
+            "phase_out_married_joint",
+            "phase_out_reduction_per_thousand",
+            "other_dependent_credit",
+            "taxpayer_ssn_required",
+            "second_spouse_tin_required"
+          ],
+          "properties": {
+            "max_per_qualifying_child": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "additional_credit_refundable_cap": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "additional_credit_rate": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,6})?$" },
+            "earned_income_threshold": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "phase_out_single": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "phase_out_married_joint": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "phase_out_reduction_per_thousand": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "other_dependent_credit": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "taxpayer_ssn_required": { "type": "boolean" },
+            "second_spouse_tin_required": { "type": "boolean" }
+          }
+        },
+        "eitc": {
+          "type": "object",
+          "required": [
+            "max_credit_by_children",
+            "phase_in_rates_by_children",
+            "investment_income_limit",
+            "agi_limits_single",
+            "agi_limits_married_joint",
+            "childless_min_age",
+            "childless_max_age",
+            "schedule_3a_required"
+          ],
+          "properties": {
+            "max_credit_by_children": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" } },
+            "phase_in_rates_by_children": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,6})?$" } },
+            "investment_income_limit": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "agi_limits_single": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" } },
+            "agi_limits_married_joint": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" } },
+            "childless_min_age": { "type": "integer", "minimum": 18, "maximum": 100 },
+            "childless_max_age": { "type": "integer", "minimum": 18, "maximum": 100 },
+            "schedule_3a_required": { "type": "boolean" }
+          }
+        },
+        "education": {
+          "type": "object",
+          "required": [
+            "aotc_max_credit",
+            "aotc_refundable_fraction",
+            "aotc_refundable_cap",
+            "aotc_max_years",
+            "llc_rate",
+            "llc_max_expenses",
+            "llc_max_credit",
+            "ssn_required"
+          ],
+          "properties": {
+            "aotc_max_credit": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "aotc_refundable_fraction": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,6})?$" },
+            "aotc_refundable_cap": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "aotc_max_years": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "llc_rate": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,6})?$" },
+            "llc_max_expenses": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "llc_max_credit": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+            "ssn_required": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "dependent_rules": {
+      "type": "object",
+      "required": [
+        "qualifying_relative_gross_income_limit",
+        "qualifying_child_max_age",
+        "qualifying_child_student_max_age",
+        "student_min_calendar_months"
+      ],
+      "properties": {
+        "qualifying_relative_gross_income_limit": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+        "qualifying_child_max_age": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "qualifying_child_student_max_age": { "type": "integer", "minimum": 1, "maximum": 35 },
+        "student_min_calendar_months": { "type": "integer", "minimum": 1, "maximum": 12 }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+@use "mixins" as *;
+
+// Semantic severity pills, legal authority tags, and interactive citation chips.
+.sev-pill {
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.sev-red {
+  @include tone-pill(var(--danger-soft), var(--danger));
+}
+
+.sev-green {
+  @include tone-pill(var(--success-soft), var(--success));
+}
+
+.sev-cleared {
+  @include tone-pill(var(--info-soft), var(--info-ink));
+}
+
+.sev-warn {
+  @include tone-pill(var(--warn-soft), var(--warning));
+}
+
+.auth-pill {
+  border-radius: var(--radius-sm);
+  padding: 2px 7px;
+  font-size: 0.68rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+}
+
+.auth-statute {
+  @include tone-pill(var(--info-soft), var(--info-ink));
+}
+
+.auth-regulation {
+  @include tone-pill(var(--purple-soft), var(--purple-ink));
+}
+
+.auth-admin {
+  @include tone-pill(var(--warn-soft), var(--warning));
+}
+
+.cite-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+  @include focus-ring;
+
+  &:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  &.active {
+    @include tone-pill(
+      var(--gold-tint),
+      var(--accent-gold),
+      var(--gold-border)
+    );
+    font-weight: var(--weight-semibold);
+  }
+}

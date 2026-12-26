@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "provisions": [
+    {
+      "citation": "IRC §1(j)",
+      "title": "Seven-bracket individual ordinary income rate schedule",
+      "kind": "statute",
+      "effective_window": "2018-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Sets the 10%, 12%, 22%, 24%, 32%, 35%, and 37% ordinary income tax rate tiers with annual inflation-adjusted thresholds.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §11",
+      "title": "C-corporation income tax rate",
+      "kind": "statute",
+      "effective_window": "2018-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Imposes a flat 21% federal income tax on taxable income of C corporations (Form 1120).",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §61",
+      "title": "Gross income defined",
+      "kind": "statute",
+      "effective_window": "1954-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Defines gross income as all income from whatever source derived unless excluded by law.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §63(c)",
+      "title": "Basic standard deduction",
+      "kind": "statute",
+      "effective_window": "2018-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Establishes the basic standard deduction amounts indexed annually by filing status (modified by P.L. 119-21 beginning TY 2025).",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §162(a)",
+      "title": "Ordinary and necessary trade or business expenses",
+      "kind": "statute",
+      "effective_window": "1954-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Allows deduction of all ordinary and necessary expenses paid or incurred during the taxable year in carrying on a trade or business.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §164(f)",
+      "title": "Deduction for one-half of base self-employment taxes",
+      "kind": "statute",
+      "effective_window": "1990-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Permits deducting one-half of base SECA tax (Social Security + 2.9% Medicare) above the line; excludes the 0.9% Additional Medicare Tax.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §274(d)",
+      "title": "Substantiation required for travel, meals, and listed property",
+      "kind": "statute",
+      "effective_window": "1963-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Disallows travel, vehicle mileage, and business meal deductions without adequate contemporaneous records or corroborating evidence.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §274(n)",
+      "title": "Standard 50% limitation on business meal deductions",
+      "kind": "statute",
+      "effective_window": "1994-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Limits otherwise allowable business food and beverage expenses to 50% unless a specific statutory exception applies.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §274(n)(2)(D)",
+      "title": "Temporary 100% restaurant business meal deduction",
+      "kind": "statute",
+      "effective_window": "2021-01-01..2022-12-31",
+      "status": "superseded",
+      "summary": "Temporarily allowed a 100% deduction for business food and beverages provided by a restaurant during TY 2021 and TY 2022; reverted to 50% in TY 2023.",
+      "source_lock_key": "notice_2021_25"
+    },
+    {
+      "citation": "IRC §702(a)",
+      "title": "Partner's distributive share of partnership items",
+      "kind": "statute",
+      "effective_window": "1954-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Governs pass-through reporting of Form 1065 partnership items via Schedule K-1 to partners.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §707(c)",
+      "title": "Partnership guaranteed payments",
+      "kind": "statute",
+      "effective_window": "1954-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Treats payments to a partner determined without regard to partnership income as guaranteed payments.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §1366(a)",
+      "title": "S-corporation pass-through of items to shareholders",
+      "kind": "statute",
+      "effective_window": "1983-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Passes S-corporation (Form 1120-S) income, loss, and deduction items through pro rata on Schedule K-1.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §1401",
+      "title": "Self-employment tax (SECA) rates",
+      "kind": "statute",
+      "effective_window": "1990-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Sets combined 12.4% OASDI (up to annual SSA wage base) and 2.9% Medicare rates, plus 0.9% Additional Medicare Tax above filing thresholds since 2013.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §6212(b)",
+      "title": "Last known address for IRS statutory notices",
+      "kind": "statute",
+      "effective_window": "1954-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Governs IRS notice delivery to a taxpayer's last known address, making accurate street and apartment/unit rollover critical.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §7503",
+      "title": "Time for performance of acts where last day falls on weekend or legal holiday",
+      "kind": "statute",
+      "effective_window": "1954-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Shifts federal filing and payment deadlines falling on Saturday, Sunday, or a legal holiday (including DC Emancipation Day and MLK Jr. Day) to the next business day.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §2(a)",
+      "title": "Qualifying surviving spouse filing status",
+      "kind": "statute",
+      "effective_window": "1954-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Grants married-filing-jointly tax rates and standard deduction for two tax years following the year of a spouse's death when maintaining a home for a dependent child.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §24",
+      "title": "Child Tax Credit, Additional Child Tax Credit, and Credit for Other Dependents",
+      "kind": "statute",
+      "effective_window": "1998-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Provides per-child tax credit with refundable ACTC calculation and nonrefundable $500 Credit for Other Dependents, subject to SSN/TIN requirements and AGI phase-outs.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §25A",
+      "title": "American Opportunity and Lifetime Learning Credits",
+      "kind": "statute",
+      "effective_window": "1998-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Governs Form 8863 education credits (AOTC and LLC). Felony drug conviction bars AOTC only; beginning TY 2026 work-valid SSNs are required for claimant and student.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §32",
+      "title": "Earned Income Tax Credit (EITC)",
+      "kind": "statute",
+      "effective_window": "1975-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Refundable credit for lower-to-moderate earned income filers, subject to annual AGI and investment-income limits and TY 2026 Schedule 3-A requirements.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §152",
+      "title": "Dependent defined (Qualifying Child & Qualifying Relative)",
+      "kind": "statute",
+      "effective_window": "1954-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Sets relationship, age/student, residency, support, joint-return refund-only exception, Form 2120 multiple-support agreements, and tie-breaker rules.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §1402(b)(2)",
+      "title": "Self-employment tax $400 filing threshold",
+      "kind": "statute",
+      "effective_window": "1954-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Requires filing Schedule SE when net earnings from self-employment equal or exceed $400 (>= $400, inclusive).",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §6402(m)",
+      "title": "PATH Act EITC/ACTC refund hold until February 15",
+      "kind": "statute",
+      "effective_window": "2017-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Prohibits the IRS from releasing refunds claiming EITC or Additional Child Tax Credit before February 15 of the filing calendar year.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §199A",
+      "title": "Qualified Business Income (QBI) deduction (Form 8995)",
+      "kind": "statute",
+      "effective_window": "2018-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Allows eligible sole proprietors and pass-through owners to deduct up to 20% of qualified business income, subject to taxable-income, W-2 wage/property, and SSTB phase-out limits.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §179",
+      "title": "Election to expense qualifying business equipment (Form 4562)",
+      "kind": "statute",
+      "effective_window": "1958-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Permits immediate expensing of qualifying depreciable business property placed in service during the tax year, subject to annual dollar and business-income caps.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §262",
+      "title": "Personal, living, and family expenses nondeductible",
+      "kind": "statute",
+      "effective_window": "1954-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Bars deducting personal, living, or family expenses unless expressly allowed by another Internal Revenue Code section.",
+      "source_lock_key": "irc_title_26"
+    },
+    {
+      "citation": "IRC §280A",
+      "title": "Business use of home (Home Office, Form 8829)",
+      "kind": "statute",
+      "effective_window": "1976-01-01..9999-12-31",
+      "status": "enacted",
+      "summary": "Allows a home office deduction only for a portion of the home used exclusively and regularly as a principal place of business, using either actual expenses or the $5/sq ft simplified method (up to 300 sq ft).",
+      "source_lock_key": "irc_title_26"
+    }
+  ]
+}

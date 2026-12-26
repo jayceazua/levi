@@ -1,0 +1,81 @@
+// Shared Sass breakpoints, mixins, and control primitives (keep nesting <= 3 levels).
+
+@use "sass:map";
+
+$breakpoints: (
+  "tablet": 960px,
+  "mobile": 860px,
+  "narrow": 720px,
+  "phone": 680px,
+  "compact": 500px,
+);
+
+@mixin respond-below($name) {
+  $max-width: map.get($breakpoints, $name);
+  @if $max-width == null {
+    @error "Unknown breakpoint name: #{$name}";
+  }
+  @media (max-width: $max-width) {
+    @content;
+  }
+}
+
+@mixin tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin focus-ring {
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+@mixin surface-card($padding: 20px, $radius: var(--radius-lg)) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: $radius;
+  padding: $padding;
+}
+
+@mixin button-reset {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+@mixin text-control(
+  $padding: 9px 12px,
+  $background: var(--surface-subtle),
+  $font-size: 0.875rem
+) {
+  border: 1px solid var(--border);
+  background: $background;
+  color: var(--text);
+  border-radius: var(--radius-md);
+  padding: $padding;
+  font-family: var(--font-sans);
+  font-size: $font-size;
+  transition: border-color var(--transition-fast);
+  @include focus-ring;
+
+  &:hover {
+    border-color: var(--border-strong);
+  }
+
+  &::placeholder {
+    color: var(--muted);
+  }
+}
+
+@mixin tone-pill($background, $color, $border: transparent) {
+  background: $background;
+  color: $color;
+  border-color: $border;
+}

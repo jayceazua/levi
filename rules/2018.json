@@ -1,0 +1,26 @@
+{
+  "extends": "common/federal_baseline",
+  "tax_year": 2018,
+  "status": "baseline_verify_against_irs_gov",
+  "sources": [
+    "IRS Rev. Proc. 2018-18 / Pub. 554 (2018) — TCJA brackets and standard deduction",
+    "IRS Notice 2018-03 (2018 standard mileage rates)",
+    "SSA Contribution and Benefit Base (2018 wage base $128,400)"
+  ],
+  "standard_deduction": {
+    "single": "12000",
+    "married_filing_jointly": "24000",
+    "married_filing_separately": "12000",
+    "head_of_household": "18000"
+  },
+  "standard_mileage_rate_business": "0.545",
+  "self_employment": {
+    "social_security_wage_base": "128400"
+  },
+  "ordinary_bracket_thresholds": {
+    "single": ["9525", "38700", "82500", "157500", "200000", "500000", null],
+    "married_filing_separately": ["9525", "38700", "82500", "157500", "200000", "300000", null],
+    "married_filing_jointly": ["19050", "77400", "165000", "315000", "400000", "600000", null],
+    "head_of_household": ["13600", "51800", "82500", "157500", "200000", "500000", null]
+  }
+}

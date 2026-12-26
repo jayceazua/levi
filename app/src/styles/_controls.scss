@@ -1,0 +1,200 @@
+@use "mixins" as *;
+
+// Buttons — sharp 8px rectangular geometry.
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-md);
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.25;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    opacity var(--transition-fast);
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary {
+  border: 1px solid transparent;
+  background: var(--primary);
+  color: var(--primary-fg);
+
+  &:hover:not(:disabled) {
+    background: var(--primary-hover);
+  }
+}
+
+.btn-secondary {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+
+  &:hover:not(:disabled) {
+    background: var(--surface-hover);
+  }
+}
+
+.link-btn {
+  @include button-reset;
+  @include focus-ring;
+  color: var(--accent-gold);
+  font-size: 0.84rem;
+  font-weight: var(--weight-medium);
+  padding: 0;
+  justify-self: start;
+
+  &:hover {
+    color: var(--accent-gold-strong);
+    text-decoration: underline;
+  }
+}
+
+// Text inputs and selects share one mixin — zero repeated border/hover/focus blocks.
+.field {
+  display: grid;
+  gap: 6px;
+
+  input,
+  textarea {
+    @include text-control(9px 12px, var(--surface-subtle), 0.88rem);
+    width: 100%;
+  }
+}
+
+.input-grow {
+  @include text-control(9px 12px, var(--surface), 0.875rem);
+  flex: 1;
+  min-width: 240px;
+}
+
+.select-full {
+  @include text-control(9px 12px, var(--surface-subtle), 0.875rem);
+  width: 100%;
+}
+
+.select-sm {
+  @include text-control(5px 9px, var(--surface), 0.8rem);
+}
+
+.select-pill {
+  cursor: pointer;
+  font-family: inherit;
+  @include focus-ring;
+}
+
+.wf-search {
+  @include text-control(9px 12px, var(--surface-subtle), 0.875rem);
+  flex: 1;
+  min-width: 220px;
+}
+
+.check-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+
+  input[type="checkbox"] {
+    accent-color: var(--accent-gold);
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.slider-row {
+  display: grid;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent-gold);
+    cursor: pointer;
+  }
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-hover);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold);
+  transition: width var(--transition-normal);
+}
+
+// Theme segmented switcher.
+.theme-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  gap: 2px;
+}
+
+.theme-btn {
+  @include button-reset;
+  @include focus-ring;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: var(--weight-medium);
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &.active {
+    background: var(--surface-hover);
+    color: var(--text);
+    font-weight: var(--weight-semibold);
+  }
+}
+
+@include respond-below("mobile") {
+  .btn-primary,
+  .btn-secondary {
+    min-height: 42px;
+  }
+
+  .theme-btn {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+
+  .field input,
+  .field textarea,
+  .input-grow,
+  .select-full,
+  .wf-search {
+    min-height: 42px;
+    font-size: 16px;
+  }
+}

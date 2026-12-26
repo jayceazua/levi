@@ -1,0 +1,48 @@
+{
+  "extends": "common/federal_baseline",
+  "tax_year": 2022,
+  "status": "baseline_verify_against_irs_gov",
+  "sources": [
+    "IRS Rev. Proc. 2021-45 (2022 brackets and standard deduction)",
+    "IRS Notice 2022-03 (Jan-Jun 2022 mileage rate $0.585/mi)",
+    "IRS Announcement 2022-13 (Jul-Dec 2022 mileage rate $0.625/mi)",
+    "IRS Notice 2021-25 (temporary 100% restaurant meal deduction, IRC §274(n)(2)(D))",
+    "SSA Contribution and Benefit Base (2022 wage base $147,000)"
+  ],
+  "standard_deduction": {
+    "single": "12950",
+    "married_filing_jointly": "25900",
+    "married_filing_separately": "12950",
+    "head_of_household": "19400"
+  },
+  "standard_mileage_rate_business": "0.585",
+  "mileage_rate_periods": [
+    {
+      "start_date": "2022-01-01",
+      "end_date": "2022-06-30",
+      "rate": "0.585",
+      "source": "IRS Notice 2022-03"
+    },
+    {
+      "start_date": "2022-07-01",
+      "end_date": "2022-12-31",
+      "rate": "0.625",
+      "source": "IRS Announcement 2022-13"
+    }
+  ],
+  "self_employment": {
+    "social_security_wage_base": "147000"
+  },
+  "ordinary_bracket_thresholds": {
+    "single": ["10275", "41775", "89075", "170050", "215950", "539900", null],
+    "married_filing_separately": ["10275", "41775", "89075", "170050", "215950", "323925", null],
+    "married_filing_jointly": ["20550", "83550", "178150", "340100", "431900", "647850", null],
+    "head_of_household": ["14650", "55900", "89050", "170050", "215950", "539900", null]
+  },
+  "provision_overrides": [
+    {
+      "citation": "IRC §274(n)(2)(D)",
+      "note": "Final year of temporary 100% deduction for business food or beverages provided by a restaurant."
+    }
+  ]
+}

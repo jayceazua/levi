@@ -1,0 +1,58 @@
+@use "mixins" as *;
+
+// Scrollable workspace data tables with tabular numerals.
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  min-width: 580px;
+  @include tabular-nums;
+
+  th,
+  td {
+    text-align: left;
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover td {
+    background: var(--surface-subtle);
+  }
+
+  th {
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: var(--weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .num {
+    text-align: right;
+  }
+
+  .mono-sm {
+    white-space: nowrap;
+  }
+}
+
+.row-selected td {
+  background: var(--gold-tint);
+}
+
+.source-cell {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

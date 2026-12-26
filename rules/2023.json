@@ -1,0 +1,26 @@
+{
+  "extends": "common/federal_baseline",
+  "tax_year": 2023,
+  "status": "baseline_verify_against_irs_gov",
+  "sources": [
+    "IRS Rev. Proc. 2022-38 (2023 brackets and standard deduction)",
+    "IRS Notice 2023-03 / IR-2022-234 (2023 standard mileage rates)",
+    "SSA Contribution and Benefit Base (2023 wage base $160,200)"
+  ],
+  "standard_deduction": {
+    "single": "13850",
+    "married_filing_jointly": "27700",
+    "married_filing_separately": "13850",
+    "head_of_household": "20800"
+  },
+  "standard_mileage_rate_business": "0.655",
+  "self_employment": {
+    "social_security_wage_base": "160200"
+  },
+  "ordinary_bracket_thresholds": {
+    "single": ["11000", "44725", "95375", "182100", "231250", "578125", null],
+    "married_filing_separately": ["11000", "44725", "95375", "182100", "231250", "346875", null],
+    "married_filing_jointly": ["22000", "89450", "190750", "364200", "462500", "693750", null],
+    "head_of_household": ["15700", "59850", "95350", "182100", "231250", "578100", null]
+  }
+}

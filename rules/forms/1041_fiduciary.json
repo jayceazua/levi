@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "tax_year": 2024,
+  "id": "us_federal_1041_fiduciary",
+  "nodes": [
+    { "id": "f1041.total_income", "description": "Estate or trust total income", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 1041", "line_ref": "Line 9", "authority": "IRC §641" } },
+    { "id": "f1041.dni_deduction", "description": "Income distribution deduction (Schedule B)", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 1041", "line_ref": "Line 18", "authority": "IRC §651/§661" } },
+    { "id": "f1041.taxable_income", "description": "Fiduciary taxable income", "depends_on": ["f1041.total_income", "f1041.dni_deduction"], "formula": "f1041.total_income - f1041.dni_deduction", "round_scale": 0, "citation": { "source": "IRS Form 1041", "line_ref": "Line 23", "authority": "IRC §641" } }
+  ]
+}

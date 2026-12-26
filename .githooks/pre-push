@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "${REPO_ROOT}"
+
+echo "================================================================"
+echo " Levi Presubmit Gate (pre-push): running all linters & checks"
+echo "================================================================"
+
+echo ""
+echo "[1/4] Repo policies, TypeScript, ESLint, Markdownlint, Prettier & Vite build..."
+pnpm --dir "${REPO_ROOT}/app" check
+
+echo ""
+echo "[2/4] Rust core checks (cargo fmt, strict clippy pedantic, locked tests)..."
+cargo fmt --manifest-path "${REPO_ROOT}/core/Cargo.toml" --check
+cargo clippy --manifest-path "${REPO_ROOT}/core/Cargo.toml" --all-targets -- -D warnings
+cargo test --manifest-path "${REPO_ROOT}/core/Cargo.toml" --locked
+
+echo ""
+echo "[3/4] Tauri desktop wrapper checks (cargo fmt, strict clippy, IPC tests)..."
+cargo fmt --manifest-path "${REPO_ROOT}/src-tauri/Cargo.toml" --check
+cargo clippy --manifest-path "${REPO_ROOT}/src-tauri/Cargo.toml" --all-targets -- -D warnings
+cargo test --manifest-path "${REPO_ROOT}/src-tauri/Cargo.toml" --locked
+
+echo ""
+echo "[4/4] Python / Privacy eval checks..."
+if command -v ruff >/dev/null 2>&1; then
+  ruff check "${REPO_ROOT}/evals" "${REPO_ROOT}/tools"
+  ruff format --check "${REPO_ROOT}/evals" "${REPO_ROOT}/tools"
+fi
+if command -v python3 >/dev/null 2>&1; then
+  python3 "${REPO_ROOT}/evals/privacy_eval.py"
+fi
+
+echo ""
+echo "================================================================"
+echo " Levi Presubmit Gate PASSED — safe to push."
+echo "================================================================"

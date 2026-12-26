@@ -1,0 +1,106 @@
+@use "mixins" as *;
+
+// Primary workspace grid, topbar header, and footer.
+.app-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--bg);
+
+  @include respond-below("mobile") {
+    grid-template-columns: 1fr;
+  }
+}
+
+.main-pane {
+  max-width: var(--workspace-max-width);
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 28px 28px 56px;
+  display: grid;
+  align-content: start;
+  gap: 22px;
+
+  @include respond-below("mobile") {
+    padding: 16px 14px 96px;
+    gap: 16px;
+  }
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.025em;
+  }
+
+  @include respond-below("mobile") {
+    padding-bottom: 12px;
+    gap: 10px;
+
+    h1 {
+      font-size: 1.25rem;
+    }
+
+    .subtitle {
+      display: none;
+    }
+  }
+}
+
+.topbar-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+
+  @include respond-below("mobile") {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+  }
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+
+  @include respond-below("mobile") {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+
+    .theme-toggle {
+      display: none;
+    }
+
+    .badge {
+      min-height: 38px;
+    }
+  }
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}

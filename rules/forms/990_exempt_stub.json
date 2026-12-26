@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "tax_year": 2024,
+  "id": "us_federal_990_exempt_stub",
+  "nodes": [
+    { "id": "f990.program_services", "description": "Program service expenses (Part IX Col B)", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 990 Part IX", "line_ref": "Line 25 Col B", "authority": "IRC §501(c)(3)" } },
+    { "id": "f990.mgmt_general", "description": "Management and general expenses (Part IX Col C)", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 990 Part IX", "line_ref": "Line 25 Col C", "authority": "IRC §6033" } },
+    { "id": "f990.fundraising", "description": "Fundraising expenses (Part IX Col D)", "depends_on": [], "formula": null, "round_scale": 2, "citation": { "source": "IRS Form 990 Part IX", "line_ref": "Line 25 Col D", "authority": "IRC §6033" } },
+    { "id": "f990.total_functional_expenses", "description": "Total functional expenses", "depends_on": ["f990.program_services", "f990.mgmt_general", "f990.fundraising"], "formula": "f990.program_services + f990.mgmt_general + f990.fundraising", "round_scale": 0, "citation": { "source": "IRS Form 990 Part I", "line_ref": "Line 18", "authority": "IRC §6033" } }
+  ]
+}

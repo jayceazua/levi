@@ -1,0 +1,138 @@
+@use "mixins" as *;
+
+// Interactive Cited Tax Research Q&A panel and verified citation memo cards.
+.research-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 190px) auto;
+  gap: 12px;
+  align-items: end;
+  width: 100%;
+  min-width: 0;
+
+  @include respond-below("tablet") {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .text-input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .btn-primary {
+    white-space: nowrap;
+
+    @include respond-below("tablet") {
+      width: 100%;
+    }
+  }
+}
+
+.research-input-wrap,
+.research-profit-wrap {
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  min-width: 0;
+}
+
+.research-controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.research-chip {
+  font-size: 0.78rem;
+  padding: 6px 11px;
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+  line-height: 1.35;
+}
+
+.research-save-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.research-answer-card {
+  @include surface-card(18px, var(--radius-md));
+  background: var(--surface-subtle);
+  display: grid;
+  gap: 12px;
+}
+
+.research-summary {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.research-points {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.research-calc-grid,
+.research-citations {
+  display: grid;
+  gap: 8px;
+}
+
+.research-calc-row,
+.research-citation-item {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.research-calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  strong {
+    display: block;
+    font-size: 0.86rem;
+  }
+}
+
+.research-calc-amount {
+  font-family: var(--font-mono);
+  color: var(--accent-gold);
+  white-space: nowrap;
+  @include tabular-nums;
+}
+
+.research-citation-code {
+  color: var(--accent-gold);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.research-citation-item p {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.research-warnings {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.78rem;
+}

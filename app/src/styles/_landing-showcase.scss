@@ -1,0 +1,194 @@
+@use "mixins" as *;
+
+// Interactive 3-tab product showcase section.
+.landing-tab-track {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  @include respond-below("phone") {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    border-radius: var(--radius-md);
+  }
+}
+
+.landing-tab-btn {
+  @include button-reset;
+  @include focus-ring;
+  padding: 9px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: var(--weight-regular);
+  color: var(--muted);
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+
+  @include respond-below("phone") {
+    padding: 10px 6px;
+    min-height: 42px;
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &.active {
+    background: var(--gold-tint);
+    color: var(--accent-gold);
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.landing-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+  gap: 20px;
+
+  @include respond-below("tablet") {
+    grid-template-columns: 1fr;
+  }
+}
+
+.landing-showcase-copy {
+  @include surface-card(32px, var(--radius-lg));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+
+  @include respond-below("phone") {
+    padding: 22px;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: var(--weight-regular);
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+}
+
+.landing-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    &::before {
+      content: "✓";
+      color: var(--accent-gold);
+      font-weight: var(--weight-semibold);
+      flex-shrink: 0;
+    }
+  }
+}
+
+.landing-showcase-visual {
+  @include surface-card(24px, var(--radius-lg));
+  background: var(--surface-subtle);
+  display: grid;
+  align-content: center;
+  gap: 10px;
+
+  @include respond-below("phone") {
+    padding: 16px;
+  }
+}
+
+.landing-mock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+
+  strong {
+    color: var(--text);
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.landing-mock-row {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+
+  @include respond-below("compact") {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: var(--weight-medium);
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  span.muted {
+    display: block;
+    font-size: 0.8rem;
+  }
+}
+
+.landing-mock-tag {
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &.tone-red {
+    @include tone-pill(var(--danger-soft), var(--danger));
+  }
+
+  &.tone-green {
+    @include tone-pill(var(--success-soft), var(--success));
+  }
+
+  &.tone-neutral {
+    @include tone-pill(var(--info-soft), var(--info-ink));
+  }
+}

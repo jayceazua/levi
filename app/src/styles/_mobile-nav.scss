@@ -1,0 +1,163 @@
+@use "mixins" as *;
+
+// Mobile header brand lockup, fixed bottom tab bar, and slide-up More sheet.
+.mobile-brand {
+  display: none;
+
+  @include respond-below("mobile") {
+    display: inline-flex;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+  }
+}
+
+.brand-compact {
+  .sidebar-title {
+    font-size: 1rem;
+  }
+
+  .sidebar-sub {
+    font-size: 0.7rem;
+  }
+}
+
+.mobile-nav {
+  display: none;
+
+  @include respond-below("mobile") {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--sidebar-bg);
+    border-top: 1px solid var(--border);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-mobile-nav);
+  }
+}
+
+.mobile-nav-btn {
+  position: relative;
+  @include button-reset;
+  @include focus-ring;
+  color: var(--muted);
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-height: 46px;
+  padding: 6px 4px;
+  border-radius: var(--radius-md);
+  font-size: 0.72rem;
+  font-weight: var(--weight-medium);
+
+  &.active {
+    color: var(--accent-gold);
+    background: var(--gold-tint);
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.mobile-dot {
+  position: absolute;
+  top: 2px;
+  right: 18%;
+  background: var(--danger);
+  color: var(--on-danger);
+  font-size: 0.64rem;
+  font-weight: var(--weight-bold);
+  border-radius: var(--radius-pill);
+  padding: 0 5px;
+  line-height: 1.45;
+}
+
+.mobile-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop-scrim);
+  display: flex;
+  align-items: flex-end;
+  z-index: var(--z-sheet);
+}
+
+.mobile-sheet {
+  width: 100%;
+  max-height: 82vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  gap: 16px;
+}
+
+.mobile-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+
+  strong {
+    font-size: 1rem;
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.mobile-sheet-close {
+  min-height: 36px;
+  padding: 6px 14px;
+}
+
+.mobile-sheet-body {
+  display: grid;
+  gap: 14px;
+}
+
+.mobile-sheet-group {
+  display: grid;
+  gap: 6px;
+}
+
+.mobile-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mobile-sheet-item {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: var(--weight-medium);
+  text-align: left;
+  cursor: pointer;
+  @include focus-ring;
+
+  &.active {
+    @include tone-pill(
+      var(--gold-tint),
+      var(--accent-gold),
+      var(--gold-border)
+    );
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.mobile-sheet-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
