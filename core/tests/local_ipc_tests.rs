@@ -166,11 +166,11 @@ fn unix_socket_enforces_0700_0600_short_paths_peercred_and_rejects_symlinks() {
     assert_eq!(directory_mode, 0o700);
     assert_eq!(socket_mode, 0o600);
 
-    // Duplicate bind against an active listener must fail closed.
-    assert!(LocalIpcServer::bind(endpoint.clone()).is_err());
-
+    let duplicate_endpoint = endpoint.clone();
     let accept_thread = thread::spawn(move || {
         let (_stream, identity) = server.accept_verified().expect("accept verified unix peer");
+        // Duplicate bind against an active listener must fail closed.
+        assert!(LocalIpcServer::bind(duplicate_endpoint).is_err());
         identity
     });
     let _client = LocalIpcStream::connect(&endpoint).expect("connect to unix socket");
