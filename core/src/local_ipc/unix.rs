@@ -234,6 +234,11 @@ impl UnixIpcServer {
         let (raw_stream, _peer_address) = self.listener.accept().map_err(|error| {
             LeviError::LocalIpc(format!("failed accepting Unix socket connection: {error}"))
         })?;
+        // macOS/BSD accept() inherits O_NONBLOCK from a non-blocking listener;
+        // reset accepted streams to blocking mode so reads honor SO_RCVTIMEO.
+        raw_stream.set_nonblocking(false).map_err(|error| {
+            LeviError::LocalIpc(format!("failed restoring Unix blocking mode: {error}"))
+        })?;
         let timeout = Some(Duration::from_secs(LOCAL_IPC_IO_TIMEOUT_SECS));
         raw_stream.set_read_timeout(timeout).map_err(|error| {
             LeviError::LocalIpc(format!("failed setting Unix read timeout: {error}"))
