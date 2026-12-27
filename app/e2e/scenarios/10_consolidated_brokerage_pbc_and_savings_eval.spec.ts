@@ -15,43 +15,37 @@ test("Scenario 10: Refreshed landing savings estimator, Overview PBC checklist, 
     }
   });
 
-  // 1. Verify refreshed Landing Page First-Pass Prep tab & Annual Savings Estimator.
+  // 1. Verify trimmed zero-slop Landing Page sections and desktop/mobile responsiveness.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await expect(
-    page.getByRole("tab", { name: "First-Pass Prep" }),
-  ).toHaveAttribute("aria-selected", "true");
-  await expect(
-    page.getByText("Drop a messy pile. Get a sourced Form 1040"),
+    page.getByRole("heading", { name: "Private tax prep in a folder you own" }),
   ).toBeVisible();
-
-  const savingsSection = page.locator("#savings-estimator");
-  await savingsSection.scrollIntoViewIfNeeded();
-  await expect(page.getByTestId("savings-annual-total")).toHaveText("$640/yr");
-  await page
-    .getByRole("button", { name: "S-Corp (1120-S) or Partnership" })
-    .click();
-  await expect(page.getByTestId("savings-annual-total")).toHaveText(
-    "$1,490/yr",
-  );
-  await savingsSection.screenshot({
-    path: join(SCREENSHOT_DIR, "10a_landing_savings.png"),
+  await expect(
+    page.getByRole("heading", {
+      name: "Built for real tax prep on your machine",
+    }),
+  ).toBeVisible();
+  const featuresSection = page.locator("#features");
+  await featuresSection.scrollIntoViewIfNeeded();
+  await featuresSection.screenshot({
+    path: join(SCREENSHOT_DIR, "10a_landing_features.png"),
   });
 
   // Verify mobile responsiveness (390px) with 0px horizontal overflow.
   await page.setViewportSize({ width: 390, height: 844 });
-  await savingsSection.scrollIntoViewIfNeeded();
+  await featuresSection.scrollIntoViewIfNeeded();
   const mobileOverflow = await page.evaluate(
     () =>
       document.documentElement.scrollWidth -
       document.documentElement.clientWidth,
   );
   expect(mobileOverflow).toBeLessThanOrEqual(0);
-  await savingsSection.screenshot({
-    path: join(SCREENSHOT_DIR, "10d_landing_savings_mobile.png"),
+  await featuresSection.screenshot({
+    path: join(SCREENSHOT_DIR, "10d_landing_features_mobile.png"),
   });
 
-  // 2. Verify self-hosted desktop downloads, clean zero-slop footer, and Local MCP tab with 6 tools.
+  // 2. Verify self-hosted desktop downloads, clean zero-slop footer, and Local MCP setup entry.
   await page.setViewportSize({ width: 1440, height: 900 });
   const downloadSection = page.locator("#download");
   await expect(
@@ -66,8 +60,6 @@ test("Scenario 10: Refreshed landing savings estimator, Overview PBC checklist, 
   const footer = page.locator("footer.landing-footer");
   await expect(footer).toContainText("Not tax or legal advice.");
   await expect(footer).not.toContainText("Not affiliated with");
-  await page.getByRole("tab", { name: "Local MCP" }).click();
-  await expect(page.getByText("Local MCP Server (6 Tools)")).toBeVisible();
   await page.getByRole("button", { name: "View Local MCP Setup" }).click();
   await expect(
     page.getByText("Local MCP Server (Claude, Cursor & AI tools)"),

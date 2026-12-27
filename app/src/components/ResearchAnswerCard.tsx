@@ -76,9 +76,7 @@ export function ResearchAnswerCard({
       )}
 
       {answer.saved_note_path !== null && (
-        <p className="mono-sm muted">
-          Saved to your local Tax RSI knowledge notes.
-        </p>
+        <p className="mono-sm muted">Saved to your local Tax Memory.</p>
       )}
     </article>
   );

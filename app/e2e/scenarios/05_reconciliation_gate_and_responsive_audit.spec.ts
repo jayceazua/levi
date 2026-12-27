@@ -36,21 +36,21 @@ test("Scenario 5: $0.01 reconciliation mismatch locks math, and Desktop + Mobile
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
-      name: "How your tax records stay private by default",
+      name: "Your tax records never leave your device",
     }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
-      name: "Recursive Self-Improvement that stays on your device",
+      name: "Built for real tax prep on your machine",
     }),
   ).toBeVisible();
   await page.screenshot({
     path: join(SCREENSHOT_DIR, "01_landing_desktop.png"),
-    fullPage: false,
+    fullPage: true,
   });
-  await page.locator("#knowledge-graph").scrollIntoViewIfNeeded();
-  await page.locator("#knowledge-graph").screenshot({
-    path: join(SCREENSHOT_DIR, "01b_landing_rsi_graph.png"),
+  await page.locator("#privacy").scrollIntoViewIfNeeded();
+  await page.locator("#privacy").screenshot({
+    path: join(SCREENSHOT_DIR, "01b_landing_privacy.png"),
   });
 
   const landingOverflow = await page.evaluate(
@@ -60,9 +60,7 @@ test("Scenario 5: $0.01 reconciliation mismatch locks math, and Desktop + Mobile
   );
   expect(landingOverflow).toBeLessThanOrEqual(0);
   await page.goto("/#/knowledge");
-  await expect(
-    page.getByText("Your Tax RSI Intel graph is empty"),
-  ).toBeVisible();
+  await expect(page.getByText("Your Tax Memory is empty")).toBeVisible();
   await page.screenshot({
     path: join(SCREENSHOT_DIR, "01c_clean_slate_knowledge.png"),
     fullPage: false,

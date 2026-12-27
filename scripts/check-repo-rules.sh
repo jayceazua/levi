@@ -42,11 +42,17 @@ if [ -n "${slop_hits}" ]; then
   exit 1
 fi
 
-echo "[presubmit] Checking plain-English UI copy (no ML/crypto jargon in landing/components)..."
-jargon_hits="$(grep -REin 'ensemble|fail-closed|argon2id|chacha20|tier-0|tier 0|k-fold|convex' app/src/components app/src/data/landing*.ts || true)"
+echo "[presubmit] Checking plain-English UI copy (no ML/crypto/dev jargon in landing/components)..."
+jargon_hits="$(grep -REin 'ensemble|fail-closed|argon2id|chacha20|tier-0|tier 0|k-fold|convex|tax rsi|super learner|zero mock data|air-gapped|current stack|private pilot' app/src/components app/src/data/landing*.ts || true)"
 if [ -n "${jargon_hits}" ]; then
   echo "ERROR: Disallowed engineering/ML jargon found in visible UI:" >&2
   echo "${jargon_hits}" >&2
+  exit 1
+fi
+landing_slop_hits="$(grep -REin 'northwind|harbor legal|ridge llc|stdio|telemetry' app/src/components/Landing*.tsx app/src/data/landing*.ts || true)"
+if [ -n "${landing_slop_hits}" ]; then
+  echo "ERROR: Disallowed sample/dev slop found on landing page:" >&2
+  echo "${landing_slop_hits}" >&2
   exit 1
 fi
 

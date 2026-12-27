@@ -32,7 +32,7 @@ export function SuperLearnerSummary({
       <div className="grid-4">
         <StatBox label="Combined Accuracy" value={combinedAccuracy} tone="ok" />
         <StatBox label="Best Single Source" value={bestSingleAccuracy} />
-        <StatBox label="Calibration Gain" value={gainText} tone="ok" />
+        <StatBox label="Accuracy Gain" value={gainText} tone="ok" />
         <StatBox label="Auto-Tag Rules" value={thresholdLabel} />
       </div>
 

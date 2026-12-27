@@ -17,10 +17,10 @@ test("Scenario 6: Tax RSI Intel guards empty vaults, learns from real imported l
     initialVaultYears: [2025],
   });
 
-  // 1. Verify Tax RSI Intel refuses to write fake sample vendors when no ledger rows are imported.
+  // 1. Verify Tax Memory refuses to write fake sample vendors when no ledger rows are imported.
   await page.goto("/#/knowledge");
   await expect(
-    page.getByRole("heading", { name: "Tax RSI Intel", level: 2 }),
+    page.getByRole("heading", { name: "Tax Memory", level: 2 }),
   ).toBeVisible();
   await expect(page.getByText("No learning checks run yet")).toBeVisible();
   await page.getByRole("button", { name: "Run Learning Check" }).click();
@@ -28,7 +28,7 @@ test("Scenario 6: Tax RSI Intel guards empty vaults, learns from real imported l
     "Import bank statements or Excel books in Books first",
   );
 
-  // 2. Import real CSV transactions in Account Ledger via SPA nav, then run Tax RSI Intel on real data.
+  // 2. Import real CSV transactions in Account Ledger via SPA nav, then run Tax Memory on real data.
   await page.getByRole("button", { name: "Books", exact: true }).click();
   await page
     .getByRole("button", { name: "Account Ledger", exact: true })
@@ -56,9 +56,7 @@ test("Scenario 6: Tax RSI Intel guards empty vaults, learns from real imported l
     .locator(".sidebar")
     .getByRole("button", { name: "Review" })
     .click();
-  await page
-    .getByRole("button", { name: "Tax RSI Intel", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Tax Memory", exact: true }).click();
   await page.getByRole("button", { name: "Run Learning Check" }).click();
 
   await expect(page.getByRole("status")).toContainText("2 promoted, 1 blocked");

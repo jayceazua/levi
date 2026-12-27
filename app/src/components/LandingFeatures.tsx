@@ -1,119 +1,65 @@
-import { type ReactElement, useState } from "react";
+import type { ReactElement } from "react";
 
-import {
-  COMPARISON_ROWS,
-  SHOWCASE_TABS,
-  type ShowcaseTabItem,
-} from "../data/landing";
+import { COMPARISON_ROWS, LANDING_FEATURES } from "../data/landing";
 import type { AppTab } from "../types/levi";
 
 export interface LandingFeaturesProps {
   readonly onOpenDemo: (initialTab?: AppTab) => void;
 }
 
-/** Interactive 4-tab product showcase and honest side-by-side comparison table. */
+/** Focused 4-card feature overview and factual side-by-side comparison table. */
 export function LandingFeatures({
   onOpenDemo,
 }: LandingFeaturesProps): ReactElement {
-  const [activeTabId, setActiveTabId] =
-    useState<ShowcaseTabItem["id"]>("firstpass");
-  const activeTab =
-    SHOWCASE_TABS.find((tabItem) => tabItem.id === activeTabId) ??
-    SHOWCASE_TABS[0];
-
   return (
     <>
       <section
-        id="showcase"
+        id="features"
         className="landing-section"
-        aria-labelledby="showcase-heading"
+        aria-labelledby="features-heading"
       >
         <div className="landing-section-head centered">
-          <h2 id="showcase-heading">Review, compare, and cite every line</h2>
+          <span className="landing-eyebrow">Features</span>
+          <h2 id="features-heading">Built for real tax prep on your machine</h2>
           <p>
-            Check what needs attention, spot changes from prior returns, and
-            look up IRS rules offline before exporting your filing binder.
+            Reconcile statements, prepare federal forms, save your own tax
+            rules, and export a cited binder for free filing or your CPA.
           </p>
         </div>
 
-        <div
-          className="landing-tab-track"
-          role="tablist"
-          aria-label="Product features"
-        >
-          {SHOWCASE_TABS.map((tabItem) => (
-            <button
-              key={tabItem.id}
-              type="button"
-              role="tab"
-              aria-selected={activeTabId === tabItem.id}
-              className={`landing-tab-btn${activeTabId === tabItem.id ? " active" : ""}`}
-              onClick={() => {
-                setActiveTabId(tabItem.id);
-              }}
-            >
-              {tabItem.tabLabel}
-            </button>
-          ))}
-        </div>
-
-        {activeTab !== undefined && (
-          <div className="landing-showcase-grid" role="tabpanel">
-            <div className="landing-showcase-copy">
-              <div>
-                <h3>{activeTab.heading}</h3>
-                <p>{activeTab.description}</p>
-                <ul className="landing-checklist">
-                  {activeTab.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
+        <div className="landing-feature-grid">
+          {LANDING_FEATURES.map((feature) => (
+            <article key={feature.id} className="landing-feature-card">
+              <div className="stack-xs">
+                <span className="landing-pillar-label">{feature.label}</span>
+                <h3>{feature.title}</h3>
+                <p>{feature.description}</p>
               </div>
               <div>
                 <button
                   type="button"
-                  className="btn-secondary"
+                  className="landing-feature-link"
                   onClick={() => {
-                    onOpenDemo(activeTab.targetTab);
+                    onOpenDemo(feature.targetTab);
                   }}
                 >
-                  {activeTab.ctaLabel} →
+                  {feature.ctaLabel} →
                 </button>
               </div>
-            </div>
-
-            <div className="landing-showcase-visual">
-              <div className="landing-mock-header">
-                <strong>{activeTab.previewTitle}</strong>
-                <span>{activeTab.previewMeta}</span>
-              </div>
-              {activeTab.previewRows.map((row) => (
-                <div key={row.title} className="landing-mock-row">
-                  <div>
-                    <strong>{row.title}</strong>
-                    <span className="muted">{row.meta}</span>
-                  </div>
-                  <span className={`landing-mock-tag tone-${row.tone}`}>
-                    {row.tag}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+            </article>
+          ))}
+        </div>
       </section>
 
       <section
-        id="compare-platforms"
+        id="compare"
         className="landing-section"
         aria-labelledby="compare-heading"
       >
         <div className="landing-section-head centered">
+          <span className="landing-eyebrow">Compare</span>
           <h2 id="compare-heading">How Levi compares</h2>
-          <p>
-            A plain comparison of where Levi gives you local control and where
-            cloud services handle direct IRS e-filing.
-          </p>
+          <p>How Levi stacks up against Blue J, TurboTax, and TaxGPT.</p>
         </div>
 
         <div className="landing-table-wrap">

@@ -28,7 +28,8 @@ export const LOCAL_MCP_TOOLS: readonly LocalMcpToolSummary[] = [
   },
   {
     name: "levi_run_rsi_cycle",
-    summary: "Updates your local Tax RSI knowledge graph with 1-click undo",
+    summary:
+      "Saves confirmed vendor rules to your local Tax Memory with 1-click undo",
   },
 ];
 

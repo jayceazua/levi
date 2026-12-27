@@ -15,11 +15,10 @@ const LANDING_NAV_ITEMS: readonly {
   readonly href: string;
   readonly label: string;
 }[] = [
-  { href: "#security-privacy", label: "Security" },
-  { href: "#knowledge-graph", label: "Tax RSI & Graph" },
-  { href: "#showcase", label: "Tools" },
-  { href: "#compare-platforms", label: "Compare" },
-  { href: "#download", label: "Desktop App" },
+  { href: "#privacy", label: "Privacy" },
+  { href: "#features", label: "Features" },
+  { href: "#compare", label: "Compare" },
+  { href: "#download", label: "Download" },
 ];
 
 /** Top navigation bar for the public landing page with mobile jump menu. */

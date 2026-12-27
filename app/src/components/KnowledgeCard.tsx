@@ -84,8 +84,8 @@ export function KnowledgeCard({
   return (
     <SectionCard
       id="knowledge-heading"
-      title="Tax RSI Intel"
-      description="Your local recursive self-improvement (RSI) knowledge graph. Every confirmed vendor, policy, and tax-year rule compounds in plain-text Markdown — switch between Gemini, Claude, OpenAI, or local Ollama anytime with zero retraining."
+      title="Tax Memory"
+      description="Your saved vendor, deduction, and tax-year rules stored as plain-text notes on your computer. Switch between Gemini, Claude, OpenAI, or local Ollama anytime without starting over."
       badge={
         <span className="badge">
           {resolveKnowledgeBadge(vault.isLive, sampleMode)}
@@ -101,19 +101,18 @@ export function KnowledgeCard({
           tone={vault.snapshot.stats.warningCount > 0 ? "warn" : "ok"}
         />
         <StatBox
-          label="Est. AI Tokens Saved"
+          label="Local Matches"
           value={`~${formattedTokensSaved}`}
           tone="ok"
         />
       </div>
 
       <div className="kg-banner">
-        <strong>Recursive Self-Improvement (RSI) Loop:</strong> Every verified
-        vendor and rule writes back into your personal knowledge graph so repeat
-        transactions match locally from your saved notes ($0 AI cost). When an
-        unseen vendor appears, Levi retrieves only direct privacy-scrubbed
-        context for whichever model you pick — and blocks expired tax-year rules
-        before they leak.
+        <strong>How Levi learns:</strong> Every confirmed vendor and rule is
+        saved locally so repeat transactions match on your computer with zero AI
+        calls. When a new vendor appears, Levi sends only scrubbed context to
+        whichever model you pick and blocks expired tax-year rules
+        automatically.
       </div>
 
       <RsiEnginePanel
@@ -128,11 +127,11 @@ export function KnowledgeCard({
 
       {vault.snapshot.nodes.length === 0 ? (
         <div className="empty-state-box">
-          <strong>Your Tax RSI Intel graph is empty</strong>
+          <strong>Your Tax Memory is empty</strong>
           <p className="muted">
-            Finish Guided Setup to initialize your vault folder — Levi will
-            compound your local knowledge graph automatically as you confirm
-            vendors, categories, and standing tax policies.
+            Finish Guided Setup to initialize your vault folder. Levi builds
+            your saved tax rules automatically as you confirm vendors,
+            categories, and policies.
           </p>
         </div>
       ) : (
@@ -141,7 +140,7 @@ export function KnowledgeCard({
             <input
               type="search"
               className="wf-search"
-              aria-label="Search Tax RSI Intel notes"
+              aria-label="Search Tax Memory notes"
               placeholder="Search vendor, rule, category, or note…"
               value={searchQuery}
               onChange={(event) => {

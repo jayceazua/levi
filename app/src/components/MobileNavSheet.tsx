@@ -30,7 +30,7 @@ const SECONDARY_GROUPS: readonly {
       { id: "diff", label: "Prior-Year Check" },
       { id: "credits", label: "Credits & Laws" },
       { id: "verify", label: "Accuracy Check" },
-      { id: "knowledge", label: "Tax RSI Intel" },
+      { id: "knowledge", label: "Tax Memory" },
       { id: "workflows", label: "Cited Research" },
     ],
   },

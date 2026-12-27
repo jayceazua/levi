@@ -36,9 +36,7 @@ test("Scenario 7: Cited Tax Research Q&A answers IRC §199A QBI with exact math,
   await expect(
     page.getByText("Tentative IRC §199A Deduction (20%)"),
   ).toBeVisible();
-  await expect(
-    page.getByText("Saved to your local Tax RSI knowledge notes."),
-  ).toBeVisible();
+  await expect(page.getByText("Saved to your local Tax Memory.")).toBeVisible();
 
   // Adversarial PII prompt must be scrubbed before rendering or persistence.
   await page

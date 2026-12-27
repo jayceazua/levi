@@ -115,7 +115,7 @@ export function TaxResearchPanel({
               checked={research.saveToVault}
               onChange={handleSaveToggle}
             />
-            <span className="muted">Save verified memo to Tax RSI notes</span>
+            <span className="muted">Save verified note to Tax Memory</span>
           </label>
         )}
       </div>

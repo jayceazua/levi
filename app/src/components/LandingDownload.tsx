@@ -61,7 +61,7 @@ const PLATFORM_CARDS: readonly PlatformDownloadCard[] = [
     name: "Linux",
     badge: "Free · .deb",
     formats: "Ubuntu / Debian (64-bit)",
-    note: "Standalone desktop package built for Ubuntu and Debian setups.",
+    note: "Standalone desktop package built for Ubuntu and Debian.",
     links: [
       {
         label: "Download Package (.deb)",
@@ -72,11 +72,11 @@ const PLATFORM_CARDS: readonly PlatformDownloadCard[] = [
   },
 ];
 
-/** Self-hosted desktop downloads for macOS, Windows, and Linux plus clean-slate web workspace CTA. */
+/** Self-hosted desktop downloads for macOS, Windows, and Linux plus web workspace link. */
 export function LandingDownload({
   onOpenDemo,
 }: LandingDownloadProps): ReactElement {
-  const handleOpenDemo = (): void => {
+  const handleOpenWorkspace = (): void => {
     onOpenDemo("overview");
   };
 
@@ -87,13 +87,13 @@ export function LandingDownload({
       aria-labelledby="download-heading"
     >
       <div className="landing-section-head centered">
-        <span className="landing-rsi-eyebrow">Free Desktop App</span>
+        <span className="landing-eyebrow">Free Desktop App</span>
         <h2 id="download-heading">
           Download Levi for macOS, Windows, or Linux
         </h2>
         <p>
-          Free, private desktop installers hosted directly here with no account
-          required. Your documents stay in a folder you own.
+          Free desktop installers with no account required. Your documents stay
+          in a folder you own.
         </p>
       </div>
 
@@ -125,15 +125,15 @@ export function LandingDownload({
       </div>
 
       <p className="download-note muted">
-        Early pilot builds are unsigned: on macOS right-click the app and choose
-        Open; on Windows click More info → Run anyway.
+        Unsigned beta builds: on macOS right-click the app and choose Open; on
+        Windows click More info → Run anyway.
       </p>
 
       <div className="landing-cta-row centered">
         <button
           type="button"
           className="btn-secondary landing-btn-lg"
-          onClick={handleOpenDemo}
+          onClick={handleOpenWorkspace}
         >
           Or open web workspace →
         </button>

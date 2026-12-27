@@ -8,7 +8,7 @@ export interface KnowledgeGraphToolbarProps {
   readonly onReset: () => void;
 }
 
-/** Legend and zoom/reset control strip for the interactive Tax RSI Intel canvas. */
+/** Legend and zoom/reset control strip for the interactive Tax Memory canvas. */
 export function KnowledgeGraphToolbar({
   onZoomOut,
   onZoomIn,

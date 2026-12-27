@@ -1,26 +1,26 @@
 @use "mixins" as *;
 
-// Asymmetric hero section and flat workspace shortcut card.
+// Centered editorial hero section.
 .landing-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 56px;
-  align-items: center;
+  justify-items: center;
+  text-align: center;
+  padding: 20px 0 8px;
 
-  @include respond-below("tablet") {
-    grid-template-columns: 1fr;
-    gap: 36px;
+  @include respond-below("phone") {
+    padding: 8px 0 0;
   }
 }
 
 .landing-hero-copy {
   display: grid;
-  gap: 22px;
-  max-width: 580px;
+  justify-items: center;
+  gap: 20px;
+  max-width: 680px;
 }
 
 .landing-title {
-  font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+  font-size: clamp(2.35rem, 4.6vw, 3.75rem);
   font-weight: var(--weight-regular);
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -29,9 +29,9 @@
 
 .landing-lead {
   font-size: 1.06rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--muted);
-  max-width: 500px;
+  max-width: 580px;
 }
 
 .landing-cta-row {
@@ -39,7 +39,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  padding-top: 4px;
+  padding-top: 6px;
 
   &.centered {
     justify-content: center;
@@ -48,6 +48,7 @@
   @include respond-below("phone") {
     display: grid;
     grid-template-columns: 1fr;
+    width: 100%;
   }
 }
 
@@ -65,106 +66,4 @@
 .landing-meta-note {
   font-size: 0.84rem;
   color: var(--muted);
-}
-
-.landing-preview-card {
-  @include surface-card(20px, var(--radius-lg));
-  display: grid;
-  gap: 16px;
-}
-
-.landing-preview-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-
-  strong {
-    font-size: 0.92rem;
-    font-weight: var(--weight-semibold);
-  }
-}
-
-.landing-preview-buckets {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-
-  @include respond-below("compact") {
-    grid-template-columns: 1fr;
-  }
-}
-
-.landing-bucket-tile {
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
-  border-radius: var(--radius-md);
-  padding: 12px;
-  display: grid;
-  gap: 4px;
-}
-
-.landing-bucket-label {
-  font-size: 0.72rem;
-  color: var(--muted);
-  font-weight: var(--weight-medium);
-}
-
-.landing-bucket-value {
-  font-size: 0.96rem;
-  font-weight: var(--weight-semibold);
-  color: var(--text);
-  @include tabular-nums;
-}
-
-.landing-shortcut-list {
-  display: grid;
-  border-top: 1px solid var(--border);
-}
-
-.landing-shortcut-btn {
-  width: 100%;
-  @include button-reset;
-  @include focus-ring;
-  border-bottom: 1px solid var(--border);
-  padding: 12px 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  text-align: left;
-  transition: color var(--transition-fast);
-
-  &:last-child {
-    border-bottom: none;
-    padding-bottom: 4px;
-  }
-
-  strong {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: var(--weight-medium);
-    color: var(--text);
-  }
-
-  &:hover strong,
-  &:hover .landing-shortcut-arrow {
-    color: var(--accent-gold);
-  }
-}
-
-.landing-shortcut-meta {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-.landing-shortcut-arrow {
-  color: var(--muted);
-  font-size: 0.95rem;
-  flex-shrink: 0;
-  transition: color var(--transition-fast);
 }

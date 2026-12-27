@@ -4,10 +4,7 @@ import type { AppTab, ThemeMode } from "../types/levi";
 import { LandingDownload } from "./LandingDownload";
 import { LandingFeatures } from "./LandingFeatures";
 import { LandingHero } from "./LandingHero";
-import { LandingJourney } from "./LandingJourney";
 import { LandingNav } from "./LandingNav";
-import { LandingRsiSpotlight } from "./LandingRsiSpotlight";
-import { LandingSavingsEstimator } from "./LandingSavingsEstimator";
 import { LandingSecuritySpotlight } from "./LandingSecuritySpotlight";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -18,14 +15,14 @@ export interface LandingPageProps {
   readonly onOpenDemo: (initialTab?: AppTab) => void;
 }
 
-/** Public responsive landing page introducing Levi with direct demo entry. */
+/** Public responsive landing page introducing Levi with direct download and workspace entry. */
 export function LandingPage({
   taxYear,
   themeMode,
   onThemeChange,
   onOpenDemo,
 }: LandingPageProps): ReactElement {
-  const handleOpenDemo = (): void => {
+  const handleOpenWorkspace = (): void => {
     onOpenDemo("overview");
   };
 
@@ -35,16 +32,13 @@ export function LandingPage({
         taxYear={taxYear}
         themeMode={themeMode}
         onThemeChange={onThemeChange}
-        onOpenDemo={handleOpenDemo}
+        onOpenDemo={handleOpenWorkspace}
       />
 
       <main className="landing-main">
-        <LandingHero taxYear={taxYear} onOpenDemo={onOpenDemo} />
-        <LandingSecuritySpotlight onOpenDemo={onOpenDemo} />
-        <LandingRsiSpotlight onOpenDemo={onOpenDemo} />
+        <LandingHero onOpenDemo={onOpenDemo} />
+        <LandingSecuritySpotlight />
         <LandingFeatures onOpenDemo={onOpenDemo} />
-        <LandingJourney onOpenDemo={onOpenDemo} />
-        <LandingSavingsEstimator onOpenDemo={onOpenDemo} />
         <LandingDownload onOpenDemo={onOpenDemo} />
       </main>
 
